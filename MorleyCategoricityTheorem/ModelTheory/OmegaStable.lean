@@ -6,8 +6,7 @@ public import Mathlib.Topology.Baire.Lemmas
 public import MorleyCategoricityTheorem.BinaryTree
 public import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
 
--- Mathlib v4.36.0 does not export the `CompactSpace` instance on `CompleteType` (`instance`
--- without `public` in `Mathlib/ModelTheory/Topology/Types.lean`), so access it explicitly.
+-- The branch intersection argument uses Mathlib’s non-public `CompactSpace` instance.
 import all Mathlib.ModelTheory.Topology.Types
 
 /-!
@@ -69,12 +68,9 @@ def IsOmegaStable : Prop :=
 inexhaustible family of branches whose distinctness contradicts omega-stability. -/
 theorem not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
   intro h
-  let : Countable (ℕ → Bool) := h
-  have h' : Countable (Set ℕ) :=
-    Countable.of_equiv _
-      ((Equiv.piCongrRight fun _ ↦ Equiv.propEquivBool.symm).trans Set.memEquiv.symm)
-  obtain ⟨g, hg⟩ := exists_surjective_nat (Set ℕ)
-  exact Function.cantor_surjective g hg
+  obtain ⟨f, hf⟩ := exists_surjective_nat (ℕ → Bool)
+  obtain ⟨b, hb⟩ := Function.exists_fixed_point_of_surjective f hf (! ·)
+  exact Bool.not_ne_self b hb
 
 section FormulaSplitting
 
