@@ -54,7 +54,7 @@ theorem definablyFull_of_unary
   have hPiD : A.Definable₁ L (P i) := by
     simp only [P, Set.Definable₁]
     convert hSD.image_comp fun (_ : Fin 1) ↦ i
-    ext x; simp [funext_iff]
+    simp [funext_iff]
   specialize h A (P i) hPiD hPiI
   apply le_antisymm
   · trans #(Fin n → M)
@@ -119,7 +119,7 @@ theorem exists_elementaryExtension_card_eq_with_full_unary_realizations
     T₁ ∪ T₂ s ∪ T₃ s
   have hΓ (s : Finset (F × I)): (Γ s).IsSatisfiable := by
     let sφ : Finset F := s.image Prod.fst
-    let sφi (φ : F) : Finset I := ({v : F × I | v ∈ s ∧ v.1 = φ}.image Prod.snd).toFinset
+    let sφi (φ : F) : Finset I := (s.filter fun v => v.1 = φ).image Prod.snd
     have hsφ : ∀ v ∈ s, v.1 ∈ sφ := by
       intro v hv
       exact Finset.mem_image.mpr ⟨v, hv, rfl⟩
@@ -241,7 +241,7 @@ theorem exists_elementaryExtension_card_eq_with_full_unary_realizations
     ext (_ | _) <;> rfl
   have hφN :
       #({x : N | ((L.lhomWithConstantsMap ⇑eN).onFormula φ).Realize fun _ ↦ x}) = κ := by
-    refine le_antisymm ((mk_subtype_le
+    refine le_antisymm ((mk_set_le
       {x : N | ((L.lhomWithConstantsMap ⇑eN).onFormula φ).Realize fun _ ↦ x}).trans_eq
         hNcard) ?_
     let rsN : Set N :=

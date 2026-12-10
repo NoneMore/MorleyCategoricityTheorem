@@ -81,7 +81,7 @@ theorem mono (h : L.IsHomogeneous M κ') (hκ : κ ≤ κ') : L.IsHomogeneous M 
 theorem of_equiv (e : M ≃[L] N) (h : L.IsHomogeneous M κ) :
     L.IsHomogeneous N κ := by
   intro A B f hA x
-  have hcard : #(e ⁻¹' A) = #A := Cardinal.mk_subtype_of_equiv A e.toEquiv
+  have hcard : #(e ⁻¹' A) = #A := Cardinal.mk_subtype_of_equiv (· ∈ A) e.toEquiv
   obtain ⟨y', g', hg'⟩ :=
     h (PartialElementaryEmbedding.comapEquiv e f) (hcard ▸ hA) (e.symm x)
   have hsetA : e.symm ⁻¹' (insert (e.symm x) (e ⁻¹' A)) = insert x A := by

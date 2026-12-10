@@ -63,7 +63,8 @@ theorem not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
   intro h
   let : Countable (ℕ → Bool) := h
   have h' : Countable (Set ℕ) :=
-    Countable.of_equiv _ (Equiv.piCongrRight fun _ ↦ Equiv.propEquivBool.symm)
+    Countable.of_equiv _
+      ((Equiv.piCongrRight fun _ ↦ Equiv.propEquivBool.symm).trans Set.memEquiv.symm)
   obtain ⟨g, hg⟩ := exists_surjective_nat (Set ℕ)
   exact Function.cantor_surjective g hg
 

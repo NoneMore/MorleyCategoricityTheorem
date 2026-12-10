@@ -125,8 +125,12 @@ theorem typesWith_subset_iff_realize_imp {N : Type w'} [L.Structure N] [Nonempty
     (hT : T.IsComplete) (φ ψ : L.Formula α) :
     T.typesWith (Formula.equivSentence φ) ⊆ T.typesWith (Formula.equivSentence ψ) ↔
       ∀ v : α → N, φ.Realize v → ψ.Realize v := by
-  refine ⟨fun h v hv ↦ (CompleteType.formula_mem_typeOf (v := v)).mp
-    (h ((CompleteType.formula_mem_typeOf (v := v)).mpr hv)), fun h p hp ↦ ?_⟩
+  refine ⟨fun h v hv ↦ ?_, fun h p hp ↦ ?_⟩
+  · have hv' : T.typeOf v ∈ T.typesWith (Formula.equivSentence φ) :=
+      (CompleteType.mem_typesWith_iff _ _).mpr
+        ((CompleteType.formula_mem_typeOf (v := v)).mpr hv)
+    exact (CompleteType.formula_mem_typeOf (v := v)).mp
+      ((CompleteType.mem_typesWith_iff _ _).mp (h hv'))
   obtain ⟨_, v, hv⟩ := T.exists_modelType_is_realized_in p
   subst hv
   by_contra hψv
