@@ -123,9 +123,9 @@ jobs:
         shell: bash
         run: |
           roots_file="$RUNNER_TEMP/mathlib-cache-roots.txt"
-          grep -hRE --include='*.lean' '^[[:space:]]*import[[:space:]]+' \
+          grep -hRE --include='*.lean' '^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+' \
             MorleyCategoricityTheorem.lean MorleyCategoricityTheorem \
-            | sed -E 's/^[[:space:]]*import[[:space:]]+//' \
+            | sed -E 's/^[[:space:]]*(public[[:space:]]+)?import[[:space:]]+(all[[:space:]]+)?//' \
             | tr '[:space:]' '\n' \
             | grep -E '^Mathlib($|\.)' \
             | sort -u > "$roots_file"
