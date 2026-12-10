@@ -1147,40 +1147,50 @@ distinct realizations, and compactness gives the required extension.
 
 \begin{lemma}[Exchange on a strongly minimal set]
 \label{lem:strongly-minimal-exchange}
-\uses{def:minimality,def:strongly-minimal-pregeometry,lem:strongly-minimal-closure-laws,lem:nonalgebraic-type-many-realizations,def:counting-formulas}
+\uses{def:minimality,def:strongly-minimal-pregeometry,def:algebraic-closure,def:counting-formulas}
+Let \(D\) be a strongly minimal set definable over \(A\),
+let \(X\subseteq D\), and let \(c\in D\).
 If \(b\in\operatorname{cl}_A(X\cup\{c\})\setminus\operatorname{cl}_A(X)\),
 then \(c\in\operatorname{cl}_A(X\cup\{b\})\).
 \end{lemma}
 
 \begin{proof}
-Reduce by finite character to finite \(X\), and put
-\(B=A\cup X\).  Choose a relation \(R(x,y)\), with parameters from
-\(B\), such that \(R(b,c)\) and the fiber \(R(-,c)\) has at most
-\(n\) points for some \(n\).  Let
+Put \(B=A\cup X\).  By the definition of relative algebraic closure,
+\(b\in D\) and \(b\in\operatorname{acl}(B\cup\{c\})\setminus
+\operatorname{acl}(B)\).
+Choose a \(B\)-definable relation \(R(x,y)\) such that \(R(b,c)\)
+and \(R(-,c)\) has at most \(n\) points for some \(n\in\mathbb N\).
+Let
 \[
-  \chi(y):=(\exists^{\leq n}x)\,R(x,y).
+  \chi(y):=(\exists^{\leq n}x)\,R(x,y),\qquad
+  S_x:=\{y\in D:\chi(y)\land R(x,y)\}.
 \]
-Suppose toward a contradiction that \(c\notin\operatorname{acl}(Bb)\).
-Then also \(c\notin\operatorname{acl}(B)\).  Since \(\chi(c)\), the set
-\(\chi(D)\) is not finite over \(B\), and strong minimality makes it
-cofinite in \(D\).  Likewise the fiber
-\(\{y\in D:R(b,y)\}\) contains the nonalgebraic point \(c\), so it is
-cofinite.
+Suppose toward a contradiction that
+\(c\notin\operatorname{acl}(B\cup\{b\})\).
+The set \(S_b\) is definable over \(B\cup\{b\}\) and contains \(c\),
+so it is infinite.  By minimality of \(D\), its complement
+\(D\setminus S_b\) is finite.  Choose \(m\in\mathbb N\) bounding
+the size of this complement, and define
+\[
+  \theta(x):=(\exists^{\leq m}y)\,
+    \bigl(D(y)\land\neg(\chi(y)\land R(x,y))\bigr),
+\]
+where \(D(y)\) denotes an \(A\)-definition of \(D\).
+Then \(\theta\) is a formula over \(B\) and \(\theta(b)\) holds.
 
-Because \(b\notin\operatorname{acl}(B)\), choose distinct
-\(b_0,\ldots,b_n\) in an elementary extension, all realizing
-\(\operatorname{tp}(b/B)\).  The original fiber \(R(b,-)\cap D\) is
-infinite, so all counting formulas asserting arbitrarily many points in
-that fiber belong to \(\operatorname{tp}(b/B)\).  Hence each
-\(R(b_i,-)\cap D\) is infinite and therefore cofinite by strong
-minimality.  The finite intersection
-\[
-  \chi(D)\cap\bigcap_{i\leq n}R(b_i,D)
-\]
-is nonempty.  Any \(y\) in it satisfies \(\chi(y)\), so at most \(n\)
-points satisfy \(R(-,y)\), but the distinct
-\(b_0,\ldots,b_n\) all do, a contradiction.  Thus
-\(c\in\operatorname{acl}(Bb)\), which is the exchange conclusion.
+If \(b_0,\ldots,b_n\) are distinct realizations of \(\theta\),
+then each \(S_{b_i}\) is cofinite in \(D\).  Since \(D\) is infinite,
+their intersection is nonempty.  Any point \(y\) in the intersection
+satisfies \(\chi(y)\) and all the formulas \(R(b_i,y)\), contradicting
+the bound of \(n\) points imposed by \(\chi(y)\).
+Thus \(\theta\) has at most \(n\) realizations, so
+\(b\in\operatorname{acl}(B)\), a contradiction.
+Consequently \(c\in\operatorname{acl}(B\cup\{b\})\), and since
+\(c\in D\), this gives the required exchange conclusion.
+
+The argument takes place entirely in the original model and uses
+only minimality there.  It does not require \(X\) to be finite or
+\(X\subseteq D\); the latter is included to state exchange on \(D\).
 \end{proof}
 
 \begin{proposition}[Relative algebraic closure is a pregeometry]
