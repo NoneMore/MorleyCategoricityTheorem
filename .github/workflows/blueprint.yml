@@ -12,6 +12,7 @@ on:
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
+      - 'scripts/mathlib-cache-roots.sh'
       - '.github/workflows/blueprint.yml'
   workflow_dispatch:
 
@@ -41,24 +42,7 @@ jobs:
       - name: Compute Mathlib cache roots
         id: mathlib-cache-roots
         shell: bash
-        run: |
-          roots_file="$RUNNER_TEMP/mathlib-cache-roots.txt"
-          grep -hRE --include='*.lean' '^[[:space:]]*import[[:space:]]+' \
-            MorleyCategoricityTheorem.lean MorleyCategoricityTheorem \
-            | sed -E 's/^[[:space:]]*import[[:space:]]+//' \
-            | tr '[:space:]' '\n' \
-            | grep -E '^Mathlib($|\.)' \
-            | sort -u > "$roots_file"
-
-          if [ ! -s "$roots_file" ]; then
-            echo "No Mathlib imports found in project sources."
-            exit 1
-          fi
-
-          echo "hash=$(sha256sum "$roots_file" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "file=$roots_file" >> "$GITHUB_OUTPUT"
-          echo "Mathlib cache roots:"
-          cat "$roots_file"
+        run: bash scripts/mathlib-cache-roots.sh
 
       # v3 caches only the transitive closure of Mathlib modules imported by this
       # project. The roots hash changes only when the Mathlib import boundary changes.

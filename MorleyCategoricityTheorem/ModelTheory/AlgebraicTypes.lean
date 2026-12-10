@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.AlgebraicClosure
-import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.AlgebraicClosure
+public import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
 
 /-!
 # Algebraic types are isolated
@@ -25,6 +27,8 @@ isolation of the complete type.
 - `FirstOrder.Language.Theory.CompleteType.isIsolated_typeOf_of_mem_algebraicClosure`: the type
   over `A` of an element algebraic over `A` is isolated.
 -/
+
+@[expose] public section
 
 universe u v w
 

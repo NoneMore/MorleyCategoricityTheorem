@@ -3,9 +3,11 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.Data.Set.Card
-import Mathlib.ModelTheory.Semantics
-import MorleyCategoricityTheorem.ModelTheory.Syntax
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.ModelTheory.Semantics
+public import MorleyCategoricityTheorem.ModelTheory.Syntax
 
 /-!
 # Additional First-Order Semantics
@@ -95,6 +97,8 @@ is an intermediate theorem and is not a simp lemma.
 This module must not import `Mathlib.ModelTheory.ElementaryMaps`; those applications belong to the
 corresponding local extension of `ElementaryMaps`.
 -/
+
+@[expose] public section
 
 universe u v u' v' w w'
 

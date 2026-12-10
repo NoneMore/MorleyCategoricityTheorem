@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.ElementarySubstructures
-import MorleyCategoricityTheorem.ModelTheory.PairLanguage
+module
+
+public import Mathlib.ModelTheory.ElementarySubstructures
+public import MorleyCategoricityTheorem.ModelTheory.PairLanguage
 
 /-!
 # First-order axiomatization of elementary pairs
@@ -82,6 +84,8 @@ theory-independent preservation results only require the pair structure.
   required by downstream results. Coordinate with the existing TODOs in `PairLanguage` rather
   than introducing a bundled pair-map hierarchy prematurely.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

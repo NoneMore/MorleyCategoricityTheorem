@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Definability
-import MorleyCategoricityTheorem.ModelTheory.Semantics
+module
+
+public import Mathlib.ModelTheory.Definability
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
 
 /-!
 # Definability bridges
@@ -25,6 +27,8 @@ without importing the higher model-theory layers.
   bounded-fiber definability and existential projection, used for
   algebraic-closure idempotence.
 -/
+
+@[expose] public section
 
 universe u v w
 

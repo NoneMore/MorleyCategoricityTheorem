@@ -1,6 +1,8 @@
-import Mathlib.ModelTheory.Topology.Types
-import MorleyCategoricityTheorem.ModelTheory.Semantics
-import MorleyCategoricityTheorem.ModelTheory.Satisfiability
+module
+
+public import Mathlib.ModelTheory.Topology.Types
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
+public import MorleyCategoricityTheorem.ModelTheory.Satisfiability
 
 /-!
 # Complete types
@@ -39,6 +41,8 @@ types is developed in `ModelTheory.IsolatedTypes`.
   parameter-expanded complete theories under the induced language equivalence, and package the
   resulting correspondence as a homeomorphism that maps basic clopen sets to basic clopen sets.
 -/
+
+@[expose] public section
 
 universe u v w w' x y
 
@@ -125,8 +129,8 @@ theorem typesWith_subset_iff_realize_imp {N : Type w'} [L.Structure N] [Nonempty
     (hT : T.IsComplete) (φ ψ : L.Formula α) :
     T.typesWith (Formula.equivSentence φ) ⊆ T.typesWith (Formula.equivSentence ψ) ↔
       ∀ v : α → N, φ.Realize v → ψ.Realize v := by
-  refine ⟨fun h v hv ↦ (CompleteType.formula_mem_typeOf (v := v)).mp
-    (h ((CompleteType.formula_mem_typeOf (v := v)).mpr hv)), fun h p hp ↦ ?_⟩
+  refine ⟨fun h v ↦ ?_, fun h p hp ↦ ?_⟩
+  · simpa only [mem_typesWith_iff, formula_mem_typeOf] using (@h (T.typeOf v))
   obtain ⟨_, v, hv⟩ := T.exists_modelType_is_realized_in p
   subst hv
   by_contra hψv

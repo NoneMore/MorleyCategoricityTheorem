@@ -3,10 +3,12 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.ElementaryMaps
-import Mathlib.ModelTheory.Satisfiability
-import MorleyCategoricityTheorem.ModelTheory.LanguageMap
-import MorleyCategoricityTheorem.ModelTheory.Satisfiability
+module
+
+public import Mathlib.ModelTheory.ElementaryMaps
+public import Mathlib.ModelTheory.Satisfiability
+public import MorleyCategoricityTheorem.ModelTheory.LanguageMap
+public import MorleyCategoricityTheorem.ModelTheory.Satisfiability
 
 /-!
 # Partial types and compactness
@@ -58,6 +60,8 @@ against this repository's APIs and its Mathlib revision.
 - `ElementaryEmbedding.ofModelsElementaryDiagram_apply`: the canonical embedding interprets each
   parameter as the corresponding constant.
 -/
+
+@[expose] public section
 
 universe u v w w' x
 

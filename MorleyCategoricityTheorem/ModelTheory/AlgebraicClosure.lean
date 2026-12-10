@@ -3,10 +3,12 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.ModelTheory.Definability
-import MorleyCategoricityTheorem.ModelTheory.Definability
-import MorleyCategoricityTheorem.ModelTheory.Semantics
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.ModelTheory.Definability
+public import MorleyCategoricityTheorem.ModelTheory.Definability
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
 
 /-!
 # Algebraic closure
@@ -28,6 +30,8 @@ import MorleyCategoricityTheorem.ModelTheory.Semantics
 
 The cardinality bound and strongly-minimal pregeometry are deferred.
 -/
+
+@[expose] public section
 
 universe u v w
 

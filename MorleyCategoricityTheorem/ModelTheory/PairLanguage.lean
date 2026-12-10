@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.ElementaryMaps
+module
+
+public import Mathlib.ModelTheory.ElementaryMaps
 
 /-!
 # The pair language and relativization of formulas
@@ -55,6 +57,8 @@ elementarity is needed.
 - Revisit Mathlib's sum-structure/reduct APIs or a more general pair representation only if
   multiple consumers justify it; preserve the current substructure-based semantics.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

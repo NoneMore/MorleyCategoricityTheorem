@@ -1,6 +1,8 @@
-import Mathlib.ModelTheory.Bundled
-import Mathlib.ModelTheory.DirectLimit
-import Mathlib.ModelTheory.ElementaryMaps
+module
+
+public import Mathlib.ModelTheory.Bundled
+public import Mathlib.ModelTheory.DirectLimit
+public import Mathlib.ModelTheory.ElementaryMaps
 
 /-!
 # Elementary Chains
@@ -18,6 +20,8 @@ elementary.  The relevant statements are included below with proof placeholders.
   Keep the abstraction driven by downstream model constructions rather than adding more direct-limit
   lemmas.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

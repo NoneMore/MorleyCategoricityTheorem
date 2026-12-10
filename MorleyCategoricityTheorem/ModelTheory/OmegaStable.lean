@@ -1,8 +1,13 @@
-import Mathlib.Data.Set.Countable
-import Mathlib.Logic.Function.Basic
-import Mathlib.Topology.Baire.Lemmas
-import MorleyCategoricityTheorem.BinaryTree
-import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
+module
+
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Topology.Baire.Lemmas
+public import MorleyCategoricityTheorem.BinaryTree
+public import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
+
+-- The branch intersection argument uses Mathlib’s non-public `CompactSpace` instance.
+import all Mathlib.ModelTheory.Topology.Types
 
 /-!
 # Omega-stable theories
@@ -39,6 +44,8 @@ The semantic dictionary relating basic open sets to realization of their definin
 provided by `ModelTheory.Types`.
 -/
 
+@[expose] public section
+
 universe u v w
 
 namespace FirstOrder
@@ -61,11 +68,9 @@ def IsOmegaStable : Prop :=
 inexhaustible family of branches whose distinctness contradicts omega-stability. -/
 theorem not_countable_nat_bool : ¬ Countable (ℕ → Bool) := by
   intro h
-  let : Countable (ℕ → Bool) := h
-  have h' : Countable (Set ℕ) :=
-    Countable.of_equiv _ (Equiv.piCongrRight fun _ ↦ Equiv.propEquivBool.symm)
-  obtain ⟨g, hg⟩ := exists_surjective_nat (Set ℕ)
-  exact Function.cantor_surjective g hg
+  obtain ⟨f, hf⟩ := exists_surjective_nat (ℕ → Bool)
+  obtain ⟨b, hb⟩ := Function.exists_fixed_point_of_surjective f hf (! ·)
+  exact Bool.not_ne_self b hb
 
 section FormulaSplitting
 

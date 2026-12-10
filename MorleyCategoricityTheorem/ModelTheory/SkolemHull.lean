@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.SkolemExpansion
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.SkolemExpansion
 
 /-!
 # Skolem hulls
@@ -33,6 +35,8 @@ containing `X`.
 - `FirstOrder.Language.lift_card_skolemHull_le`: the hull has at most `max ℵ₀ (#X + |L|)` elements,
   and `lift_card_skolemHull_eq_of_le` sharpens this to `#X` when `#X` is infinite and bounds `L`.
 -/
+
+@[expose] public section
 
 universe u v w
 

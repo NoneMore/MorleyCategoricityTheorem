@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
 
 /-!
 # Homogeneous models
@@ -32,6 +34,8 @@ project's convention of leaving the range hypothesis to consumers (compare
 - `IsHomogeneous.of_equiv` and `IsHomogeneousModel.of_equiv`: homogeneity is invariant under
   first-order equivalence.
 -/
+
+@[expose] public section
 
 universe u v w
 
@@ -81,7 +85,7 @@ theorem mono (h : L.IsHomogeneous M κ') (hκ : κ ≤ κ') : L.IsHomogeneous M 
 theorem of_equiv (e : M ≃[L] N) (h : L.IsHomogeneous M κ) :
     L.IsHomogeneous N κ := by
   intro A B f hA x
-  have hcard : #(e ⁻¹' A) = #A := Cardinal.mk_subtype_of_equiv A e.toEquiv
+  have hcard : #(e ⁻¹' A) = #A := Cardinal.mk_subtype_of_equiv (· ∈ A) e.toEquiv
   obtain ⟨y', g', hg'⟩ :=
     h (PartialElementaryEmbedding.comapEquiv e f) (hcard ▸ hA) (e.symm x)
   have hsetA : e.symm ⁻¹' (insert (e.symm x) (e ⁻¹' A)) = insert x A := by

@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Bundled
-import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
+module
+
+public import Mathlib.ModelTheory.Bundled
+public import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
 
 /-!
 # Vaughtian pairs
@@ -38,6 +40,8 @@ avoids the universe bookkeeping that an existential parameter *type* would intro
 realization set is the unary `Formula.realizationSet₁`, written with `Set.Infinite`, and "unchanged
 in `N`" is the equality of the `N`-realization set with the image of the `M`-realization set.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

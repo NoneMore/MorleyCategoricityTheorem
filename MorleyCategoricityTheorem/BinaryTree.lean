@@ -1,12 +1,14 @@
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.Nat.Notation
-import Mathlib.Data.Set.Lattice.Bounded
-import Mathlib.Data.Set.Lattice.Disjoint
-import Mathlib.Data.Set.Lattice.Image
-import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Data.Set.Lattice.Order
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Data.Set.Lattice.Disjoint
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Data.Set.Lattice.Order
+public import Mathlib.Logic.Relation
 
 /-!
 # Binary trees
@@ -18,6 +20,8 @@ by finite binary sequences: the value `node w` is the datum carried by the node 
 reading the word `w` from the root.  A *complete* binary tree additionally assigns data to
 infinite branches.
 -/
+
+@[expose] public section
 
 universe u v
 

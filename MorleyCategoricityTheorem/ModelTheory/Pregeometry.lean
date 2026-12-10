@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.AlgebraicClosure
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.AlgebraicClosure
 
 /-!
 # Relative algebraic closure
@@ -30,6 +32,8 @@ minimality, belongs to a later module.
 - `mem_relAlgebraicClosure_iff_exists_finset`: membership in `cl_A(X)` depends on finitely many
   parameters from `X` (finite character).
 -/
+
+@[expose] public section
 
 universe u v w
 

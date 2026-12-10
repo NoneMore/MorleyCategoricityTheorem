@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.PartialTypes
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.PartialTypes
 
 /-!
 # Finitely many distinct realizations of a partial type
@@ -28,6 +30,8 @@ The result follows the design of the reference project
 [`NoneMore/StabilityTheory`](https://github.com/NoneMore/StabilityTheory); it is reproved here
 against this repository's APIs and its Mathlib revision.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

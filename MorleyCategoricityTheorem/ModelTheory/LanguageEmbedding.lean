@@ -3,9 +3,11 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.LanguageMap
+module
 
-import MorleyCategoricityTheorem.ModelTheory.LanguageMap
+public import Mathlib.ModelTheory.LanguageMap
+
+public import MorleyCategoricityTheorem.ModelTheory.LanguageMap
 
 /-!
 # Language embeddings
@@ -39,6 +41,8 @@ injective language homomorphism.
 - `LEquiv.toLHom_addConstants_comp_lhomWithConstants`: adding an unchanged type of constants to a
   language equivalence is compatible with the canonical embedding into a constants expansion.
 -/
+
+@[expose] public section
 
 universe u v u' v' u'' v'' u₁ v₁ u₂ v₂ w w' w''
 

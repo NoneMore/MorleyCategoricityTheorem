@@ -1,8 +1,10 @@
-import Mathlib.ModelTheory.Basic
-import Mathlib.ModelTheory.Complexity
-import Mathlib.ModelTheory.ElementaryMaps
-import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
-import MorleyCategoricityTheorem.ModelTheory.Semantics
+module
+
+public import Mathlib.ModelTheory.Basic
+public import Mathlib.ModelTheory.Complexity
+public import Mathlib.ModelTheory.ElementaryMaps
+public import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
 
 /-!
 # Partial Embeddings
@@ -38,6 +40,8 @@ elementary embedding.
   of compatible chains of partial elementary embeddings when back-and-forth constructions create
   concrete callers.  Keep this API proof-driven rather than fixing a general framework in advance.
 -/
+
+@[expose] public section
 
 universe u v w w'
 

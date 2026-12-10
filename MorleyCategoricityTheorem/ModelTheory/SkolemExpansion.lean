@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Skolem
+module
+
+public import Mathlib.ModelTheory.Skolem
 
 /-!
 # Skolem expansions of a language and theory
@@ -49,6 +51,8 @@ The main structural results are:
 - `FirstOrder.Language.Substructure.isElementary_reduct`: the Skolem axioms give the Tarski–Vaught
   condition for the `L`-reduct of any substructure of an expansion.
 -/
+
+@[expose] public section
 
 universe u v w w'
 
