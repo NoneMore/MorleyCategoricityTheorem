@@ -1,9 +1,11 @@
-import Mathlib.ModelTheory.Definability
-import Mathlib.ModelTheory.Satisfiability
-import MorleyCategoricityTheorem.ModelTheory.Definability
-import MorleyCategoricityTheorem.ModelTheory.LanguageMap
-import MorleyCategoricityTheorem.ModelTheory.ElementaryChain
-import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
+module
+
+public import Mathlib.ModelTheory.Definability
+public import Mathlib.ModelTheory.Satisfiability
+public import MorleyCategoricityTheorem.ModelTheory.Definability
+public import MorleyCategoricityTheorem.ModelTheory.LanguageMap
+public import MorleyCategoricityTheorem.ModelTheory.ElementaryChain
+public import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
 
 /-!
 # Large models without small infinite definable sets
@@ -22,6 +24,8 @@ unary set is either finite or of full cardinality.
 
 The realization-set bridges used below live in `ModelTheory.Definability`.
 -/
+
+@[expose] public section
 
 universe u v w z
 
@@ -158,7 +162,7 @@ theorem exists_elementaryExtension_card_eq_with_full_unary_realizations
       simp [T₃, distinctConstantsTheory]
       intro ψ φ i j hi hj hij rfl
       simp [Sentence.Realize, hcon]
-      contrapose! hij
+      contrapose hij
       apply hdistinct φ i j hi hj
       simpa [← hval]
     have : M ⊨ Γ s := (hT₁.union hT₂).union hT₃

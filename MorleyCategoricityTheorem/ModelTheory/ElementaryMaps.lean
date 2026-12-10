@@ -3,9 +3,11 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.ElementaryMaps
-import MorleyCategoricityTheorem.ModelTheory.Definability
-import MorleyCategoricityTheorem.ModelTheory.Semantics
+module
+
+public import Mathlib.ModelTheory.ElementaryMaps
+public import MorleyCategoricityTheorem.ModelTheory.Definability
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
 
 /-!
 # Additional Results on Elementary Maps
@@ -69,6 +71,8 @@ Use `Set.encard` only for statements comparing a realization set with a natural 
 `Cardinal.mk` for monotonicity and for transporting arbitrary infinite-cardinal lower bounds,
 because `Set.encard` identifies all infinite cardinalities with `⊤`.
 -/
+
+@[expose] public section
 
 universe u v w w' x x'
 

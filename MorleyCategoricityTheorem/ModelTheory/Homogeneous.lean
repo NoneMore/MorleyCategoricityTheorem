@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
 
 /-!
 # Homogeneous models
@@ -32,6 +34,8 @@ project's convention of leaving the range hypothesis to consumers (compare
 - `IsHomogeneous.of_equiv` and `IsHomogeneousModel.of_equiv`: homogeneity is invariant under
   first-order equivalence.
 -/
+
+@[expose] public section
 
 universe u v w
 

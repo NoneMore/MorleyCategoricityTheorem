@@ -1,4 +1,6 @@
-import Mathlib.ModelTheory.Equivalence
+module
+
+public import Mathlib.ModelTheory.Equivalence
 
 /-!
 # Equivalence of formulas over the constant expansion
@@ -33,6 +35,8 @@ this module can be removed and its imports redirected.
   (available, for example, for suitable injective language maps); this extra hypothesis should be
   explicit rather than built into a theorem about arbitrary language homomorphisms.
 -/
+
+@[expose] public section
 
 universe u v w
 

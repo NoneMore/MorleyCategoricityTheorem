@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Satisfiability
-import MorleyCategoricityTheorem.ModelTheory.Syntax
+module
+
+public import Mathlib.ModelTheory.Satisfiability
+public import MorleyCategoricityTheorem.ModelTheory.Syntax
 
 /-!
 # Additional First-Order Satisfiability
@@ -35,6 +37,8 @@ to all of `α` using nonemptiness gives a tuple `w : α → N` with `φ.Realize 
 For the theory embedding, since `LHom.onTheory` is `Set.image` of `LHom.onSentence`, injectivity
 follows from `Set.image_injective` applied to `LHom.onSentence_injective`.
 -/
+
+@[expose] public section
 
 universe u v u' v' w w' x y
 

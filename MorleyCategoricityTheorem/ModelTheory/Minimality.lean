@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
-import MorleyCategoricityTheorem.ModelTheory.SmallElementarySubstructure
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
+public import MorleyCategoricityTheorem.ModelTheory.SmallElementarySubstructure
 
 /-!
 # Minimal unary definable sets
@@ -54,6 +56,8 @@ tested.  Minimality is therefore a property of a set in a model, not of a formul
 - `FirstOrder.Language.Formula.IsStronglyMinimal.comp`: strong minimality is preserved along
   elementary embeddings.
 -/
+
+@[expose] public section
 
 universe u v w w' p
 

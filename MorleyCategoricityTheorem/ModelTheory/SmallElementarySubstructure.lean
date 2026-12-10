@@ -3,7 +3,9 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Skolem
+module
+
+public import Mathlib.ModelTheory.Skolem
 
 /-!
 # Small elementary substructures of a structure
@@ -44,6 +46,8 @@ condition for the reduct language to the one for the richer language, using
   callers, consider moving them to their respective foundational modules or upstreaming them to
   Mathlib; avoid a speculative module split here.
 -/
+
+@[expose] public section
 
 universe u v u' v' w w' p
 

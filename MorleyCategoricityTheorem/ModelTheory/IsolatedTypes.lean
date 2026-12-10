@@ -1,5 +1,7 @@
-import MorleyCategoricityTheorem.ModelTheory.Equivalence
-import MorleyCategoricityTheorem.ModelTheory.Types
+module
+
+public import MorleyCategoricityTheorem.ModelTheory.Equivalence
+public import MorleyCategoricityTheorem.ModelTheory.Types
 
 /-!
 # Isolated complete types
@@ -30,6 +32,8 @@ and transitivity results for isolated types of tuples.
   complete theory.
 - `CompleteType.isIsolated_typeOf_trans` transports isolation down a parameter-set inclusion.
 -/
+
+@[expose] public section
 
 universe u v w w' x
 

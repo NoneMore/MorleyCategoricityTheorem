@@ -1,6 +1,8 @@
-import Mathlib.ModelTheory.Topology.Types
-import MorleyCategoricityTheorem.ModelTheory.Semantics
-import MorleyCategoricityTheorem.ModelTheory.Satisfiability
+module
+
+public import Mathlib.ModelTheory.Topology.Types
+public import MorleyCategoricityTheorem.ModelTheory.Semantics
+public import MorleyCategoricityTheorem.ModelTheory.Satisfiability
 
 /-!
 # Complete types
@@ -39,6 +41,8 @@ types is developed in `ModelTheory.IsolatedTypes`.
   parameter-expanded complete theories under the induced language equivalence, and package the
   resulting correspondence as a homeomorphism that maps basic clopen sets to basic clopen sets.
 -/
+
+@[expose] public section
 
 universe u v w w' x y
 

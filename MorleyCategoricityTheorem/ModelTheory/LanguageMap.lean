@@ -1,5 +1,7 @@
-import Mathlib.ModelTheory.LanguageMap
-import Mathlib.ModelTheory.Syntax
+module
+
+public import Mathlib.ModelTheory.LanguageMap
+public import Mathlib.ModelTheory.Syntax
 
 /-!
 # Language maps
@@ -13,6 +15,8 @@ The formula-set transport API follows the design of the reference project
 [`NoneMore/StabilityTheory`](https://github.com/NoneMore/StabilityTheory); its statements are
 reproved here against this repository's `LHom.onFormula` API.
 -/
+
+@[expose] public section
 
 universe u v w w' u' v' u'' v'' w''
 

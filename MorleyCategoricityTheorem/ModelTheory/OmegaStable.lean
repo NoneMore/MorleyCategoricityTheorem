@@ -1,8 +1,14 @@
-import Mathlib.Data.Set.Countable
-import Mathlib.Logic.Function.Basic
-import Mathlib.Topology.Baire.Lemmas
-import MorleyCategoricityTheorem.BinaryTree
-import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
+module
+
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Topology.Baire.Lemmas
+public import MorleyCategoricityTheorem.BinaryTree
+public import MorleyCategoricityTheorem.ModelTheory.IsolatedTypes
+
+-- Mathlib v4.36.0 does not export the `CompactSpace` instance on `CompleteType` (`instance`
+-- without `public` in `Mathlib/ModelTheory/Topology/Types.lean`), so access it explicitly.
+import all Mathlib.ModelTheory.Topology.Types
 
 /-!
 # Omega-stable theories
@@ -38,6 +44,8 @@ to the property of defining a nonempty basic open set with no isolated type.
 The semantic dictionary relating basic open sets to realization of their defining formulas is
 provided by `ModelTheory.Types`.
 -/
+
+@[expose] public section
 
 universe u v w
 

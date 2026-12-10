@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Bundled
-import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
+module
+
+public import Mathlib.ModelTheory.Bundled
+public import MorleyCategoricityTheorem.ModelTheory.ElementaryMaps
 
 /-!
 # Two-cardinal models
@@ -41,6 +43,8 @@ definition.  The second cardinal is named `μ` because `λ` is a keyword in Lean
 Design rationale and the planned Vaughtian-pair bridge are in
 `docs/plan/archive/two-cardinal.md`.
 -/
+
+@[expose] public section
 
 universe u v w
 

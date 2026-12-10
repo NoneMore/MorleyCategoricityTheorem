@@ -3,11 +3,13 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.ElementaryMaps
-import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
-import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
-import MorleyCategoricityTheorem.ModelTheory.Syntax
-import MorleyCategoricityTheorem.ModelTheory.Types
+module
+
+public import Mathlib.ModelTheory.ElementaryMaps
+public import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
+public import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
+public import MorleyCategoricityTheorem.ModelTheory.Syntax
+public import MorleyCategoricityTheorem.ModelTheory.Types
 
 /-!
 # Transporting complete types along language equivalences
@@ -81,6 +83,8 @@ The syntax-only functoriality laws used here (`LHom.onTheory_comp`, `LHom.id_onT
 `LEquiv.toLHom_addConstants_comp_lhomWithConstants` lives in `ModelTheory/LanguageEmbedding.lean`.
 -/
 
+@[expose] public section
+
 universe u v u' v' w w' x
 
 namespace FirstOrder
@@ -115,14 +119,14 @@ variable {T : L.Theory} {T' : L'.Theory} {α : Type w}
 
 /-- The inverse language equivalence carries the transported theory back: if `e` identifies `T` with
 `T'`, then `e.symm` identifies `T'` with `T`. -/
-private theorem onTheory_symm (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T') :
+theorem onTheory_symm (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T') :
     e.symm.toLHom.onTheory T' = T := by
   simpa [← h] using LEquiv.invLHom_onTheory_toLHom_onTheory e T
 
 /-- The forward transport of a complete type along a language equivalence `e` identifying `T` with
 `T'`: it renames the symbols of the underlying maximal theory along the constants-extended
 equivalence `e.addConstants α`. -/
-private noncomputable def map (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
+noncomputable def map (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
     (p : T.CompleteType α) : T'.CompleteType α where
   toTheory := (e.addConstants α).toLHom.onTheory p.toTheory
   subset' := by
@@ -131,13 +135,13 @@ private noncomputable def map (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
   isMaximal' := LEquiv.isMaximal_onTheory (e.addConstants α) p.toTheory p.isMaximal
 
 /-- Applying the inverse transport after the forward transport returns the original theory. -/
-private theorem map_map_toTheory (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
+theorem map_map_toTheory (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
     (p : T.CompleteType α) :
     (map e.symm (onTheory_symm e h) (map e h p)).toTheory = p.toTheory :=
   LEquiv.invLHom_onTheory_toLHom_onTheory (e.addConstants α) p.toTheory
 
 /-- Applying the forward transport after the inverse transport returns the original theory. -/
-private theorem map_map_toTheory' (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
+theorem map_map_toTheory' (e : L ≃ᴸ L') (h : e.toLHom.onTheory T = T')
     (p : T'.CompleteType α) :
     (map e h (map e.symm (onTheory_symm e h) p)).toTheory = p.toTheory :=
   LEquiv.toLHom_onTheory_invLHom_onTheory (e.addConstants α) p.toTheory

@@ -3,8 +3,10 @@ Copyright (c) 2026 NoneMore. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: NoneMore
 -/
-import Mathlib.ModelTheory.Syntax
-import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
+module
+
+public import Mathlib.ModelTheory.Syntax
+public import MorleyCategoricityTheorem.ModelTheory.LanguageEmbedding
 
 /-!
 # Additional First-Order Syntax
@@ -74,6 +76,8 @@ constructor without turning implementation details into declarations that also n
   `BoundedFormula.constantsVarsEquiv` and `BoundedFormula.relabelEquiv` with respect to
   `lhomWithConstantsMap`, which Mathlib does not provide yet.
 -/
+
+@[expose] public section
 
 universe u v
 
