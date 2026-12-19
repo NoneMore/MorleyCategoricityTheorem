@@ -35,6 +35,7 @@ FirstOrder.Language.ElementaryChain.mk_limit_eq_of_forall_lift_mk_eq
 FirstOrder.Language.CompleteTypeOver
 FirstOrder.Language.IsAlgebraicOver
 FirstOrder.Language.algebraicClosure
+FirstOrder.Language.exists_distinct_realizations_of_not_mem_algebraicClosure
 FirstOrder.Language.Theory.CompleteType.RealizedBy
 FirstOrder.Language.Theory.CompleteType.IsRealizedIn
 FirstOrder.Language.Theory.CompleteType.IsOmittedIn
@@ -50,6 +51,8 @@ FirstOrder.Language.Theory.CompleteType.exists_isolated_mem_typesWith
 FirstOrder.Language.PartialElementaryEmbedding.completeTypeOverHomeomorph
 FirstOrder.Language.Equiv.image_realizedTypes
 FirstOrder.Language.Equiv.mk_realizedTypes_eq
+FirstOrder.Language.IsHomogeneous
+FirstOrder.Language.IsHomogeneousModel
 FirstOrder.Language.skolemExpansion
 FirstOrder.Language.skolemAxiom
 FirstOrder.Language.skolemTheory
@@ -81,8 +84,6 @@ FirstOrder.Language.model_elementaryPairTheory_iff
 FirstOrder.Language.ElementarySubstructure.model_elementaryPairTheory
 FirstOrder.Language.ElementarySubstructure.isElementaryPair
 FirstOrder.Language.ElementaryEmbedding.model_elementaryPairTheory
-FirstOrder.Language.IsHomogeneous
-FirstOrder.Language.IsHomogeneousModel
 FirstOrder.Language.IsMinimal
 FirstOrder.Language.Formula.IsMinimal
 FirstOrder.Language.Formula.IsStronglyMinimal
@@ -93,4 +94,3 @@ FirstOrder.Language.subset_relAlgebraicClosure
 FirstOrder.Language.relAlgebraicClosure_mono
 FirstOrder.Language.relAlgebraicClosure_idem
 FirstOrder.Language.mem_relAlgebraicClosure_iff_exists_finset
-FirstOrder.Language.exists_distinct_realizations_of_not_mem_algebraicClosure
