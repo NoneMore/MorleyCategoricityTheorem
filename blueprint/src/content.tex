@@ -13,11 +13,17 @@ The Baldwin--Lachlan characterization packages these three steps, and
 Morley's theorem follows immediately.
 
 The blueprint distinguishes reusable model-theoretic infrastructure from
-results specialized to one of these milestones.  In particular, the
-definably-full construction belongs to the Vaughtian-pair argument,
-Skolemization and indiscernibles belong to the \(\omega\)-stability
-argument, and strong-minimal pregeometry belongs to the reverse
-implication.
+results specialized to one of these milestones.  Its general results
+(including prime extensions, the two-cardinal theorem, and
+strong-minimal pregeometry) are retained in their own right, even when
+a later application needs less.  The proof interfaces below separate
+formula-level arguments from type-space constructions: one-point
+extension, finite counting, and unions of compatible maps handle the
+local work of extending partial elementary maps; a single
+elementary-pair extension lemma handles simultaneous realization
+requests.  In particular, a proof need not transport a complete type
+when the required formula implications already follow from partial
+elementarity.
 
 \section{Core Model-Theoretic Infrastructure}
 
@@ -37,7 +43,8 @@ An \(L\)-embedding is an injective map preserving the interpretations of
 all function, relation, and constant symbols of \(L\).  An isomorphism
 is a bijective \(L\)-embedding.  If \(A\subseteq M\) and \(B\subseteq N\),
 a map \(f:A\to B\) is a partial embedding when it preserves all
-quantifier-free \(L\)-formulas with parameters from its domain.
+quantifier-free \(L\)-formulas with parameters from its domain.  We take
+\(B\) to be the image of \(f\).
 \emph{Formalization note.}  The subset version is
 \texttt{FirstOrder.Language.PartialEmbedding}, with scoped notation
 \(A\hookrightarrow_{\!p}[L] B\).
@@ -54,6 +61,70 @@ both directions.  We write the corresponding bundled map as
 \(A\hookrightarrow_{\!pe}[L] B\).
 \end{definition}
 
+\begin{lemma}[One-point extension of a partial elementary map]
+\label{lem:partial-elementary-one-point-extension}
+\uses{def:partial-elementary-embedding}
+Let \(f:A\to B\) be a partial elementary map between structures
+\(M,N\), and let \(a\in M\), \(b\in N\).  There is a partial
+elementary extension \(A\cup\{a\}\to B\cup\{b\}\) taking \(a\) to
+\(b\) if and only if, for every unary formula \(\psi(x,\bar u)\)
+and finite tuple \(\bar d\) from \(A\),
+\[
+ M\models\psi(a,\bar d)\quad\Longleftrightarrow\quad
+ N\models\psi(b,f\bar d).
+\]
+\end{lemma}
+
+\begin{proof}
+The forward implication is partial elementarity.  Conversely, the
+equality formulas show that \(a=d\) if and only if \(b=f(d)\) for
+every \(d\in A\), so the proposed map is well-defined and is a
+bijection onto its stated image.  In a formula on a finite tuple
+from the enlarged domain, replace all occurrences of the new point
+by one variable and treat the other entries as parameters from \(A\).
+The displayed equivalence proves partial elementarity.  This
+criterion uses only formulas, not a transport operation on their
+complete types.
+\end{proof}
+
+\begin{lemma}[Unions of chains of partial elementary maps]
+\label{lem:partial-elementary-chain-union}
+\uses{def:partial-elementary-embedding}
+For fixed structures \(M,N\), order partial elementary maps between
+their subsets by inclusion of their graphs in \(M\times N\).
+The union of any nonempty chain is a partial elementary map, with
+domain and image the unions of the respective domains and images.
+\end{lemma}
+
+\begin{proof}
+Any two members of the chain agree on their common domain.  The union
+is a bijection between its domain and image, and every finite tuple
+of its domain occurs in one member of the chain.  That member
+preserves the formula on the tuple.  In applications of Zorn's lemma
+to extensions of a prescribed map, the prescribed map also bounds
+the empty chain.
+\end{proof}
+
+\begin{theorem}[Countable back-and-forth criterion]
+\label{thm:countable-back-and-forth-criterion}
+\uses{def:partial-elementary-embedding}
+Let \(M,N\) be countable nonempty structures, and let a nonempty
+family of finite partial elementary maps between their subsets be
+given.  Suppose every map in the family has an extension in the
+family covering any prescribed element of \(M\) in its domain, and
+an extension covering any prescribed element of \(N\) in its image.
+Then every map in the family extends to an isomorphism \(M\cong N\).
+\end{theorem}
+
+\begin{proof}
+\uses{lem:partial-elementary-chain-union}
+Enumerate \(M,N\) by natural numbers, allowing repetitions when
+necessary.  Starting with the given member of the family, alternate
+the two extension requirements.  The union of the resulting chain
+has all of \(M\) as domain and all of \(N\) as image; hence it is an
+isomorphism.
+\end{proof}
+
 \begin{definition}[Elementary embeddings and substructures]
 \label{def:elementary-maps}
 \lean{FirstOrder.Language.ElementaryEmbedding, FirstOrder.Language.Substructure.IsElementary, FirstOrder.Language.ElementarySubstructure}
@@ -61,7 +132,10 @@ both directions.  We write the corresponding bundled map as
 \uses{def:embeddings}
 An embedding \(j:M\to N\) is elementary if it preserves every
 first-order formula.  If the inclusion \(M\hookrightarrow N\) is
-elementary, we write \(M\preceq N\).
+elementary, we write \(M\preceq N\).  When constructions are
+presented by elementary embeddings, references to elements of the
+smaller model mean their images under the elementary embedding;
+literal inclusions are needed only for statements about subsets.
 \end{definition}
 
 \begin{theorem}[Tarski--Vaught test]
@@ -88,6 +162,24 @@ are formulas
 asserting that the corresponding definable set has at least, at most, or
 exactly \(n\) elements.
 \end{definition}
+
+\begin{lemma}[Finite counting under partial elementary maps]
+\label{lem:partial-elementary-counting}
+\uses{def:partial-elementary-embedding,def:counting-formulas}
+Let \(f:A\to B\) be partial elementary between subsets of \(M,N\),
+and let \(S_M,S_N\) be the realization sets of the same formula
+with parameters from \(A\) and their images under \(f\), respectively.
+Then \(S_M,S_N\) are either both infinite or both finite of the same
+cardinality.
+\end{lemma}
+
+\begin{proof}
+For every natural number \(n\), the assertion that the formula has
+at least \(n\) realizations is a formula in its parameter tuple.
+Partial elementarity preserves these assertions, which determine
+infinitude and exact finite cardinality.  No comparison of the two
+infinite cardinalities is asserted.
+\end{proof}
 
 \begin{lemma}[Definable-set cardinalities under elementary embeddings]
 \label{lem:elementary-embedding-definable-set-cardinality}
@@ -131,8 +223,16 @@ bounded by \(|X|+|L|+\aleph_0\).
 \lean{FirstOrder.Language.ElementaryChain}
 \leanok
 \uses{def:elementary-maps}
-An elementary chain is an increasing family \((M_i)_{i<\alpha}\) with
-\(M_i\preceq M_j\) for \(i\leq j\), taking unions at limit stages.
+An elementary chain is a family of structures \(M_i\) indexed by a
+preorder, equipped with coherent elementary embeddings
+\(e_{ij}:M_i\to M_j\) for \(i\leq j\), with identities on the
+diagonal and composition along comparable indices.  We take limits
+over nonempty directed index sets; in particular, in ordinal-indexed
+constructions take the direct limit at limit stages.  For actual
+inclusions the direct limit is represented by the union.
+\emph{Formalization note.}  Use the existing embedding-valued
+\texttt{ElementaryChain}; it does not require a universal ambient
+structure or literal inclusion at every successor.
 \end{definition}
 
 \begin{theorem}[Tarski's elementary chain theorem]
@@ -140,9 +240,11 @@ An elementary chain is an increasing family \((M_i)_{i<\alpha}\) with
 \lean{FirstOrder.Language.ElementaryChain.Limit, FirstOrder.Language.ElementaryChain.toLimitElementary, FirstOrder.Language.ElementaryChain.limit_models}
 \leanok
 \uses{def:elementary-chain}
-The union of an elementary chain carries a natural \(L\)-structure, is a
-model of every theory modeled by the stages, and every stage embeds
-elementarily into the union.
+The direct limit of an elementary chain over a nonempty directed
+index set carries a natural \(L\)-structure, is a model of every
+theory modeled by the stages, and every stage embeds elementarily
+into the limit.  For inclusions this is the usual elementary
+chain-union theorem.
 \end{theorem}
 
 \begin{proof}
@@ -158,12 +260,15 @@ appears at some common stage.
 \uses{def:elementary-chain}
 Let \((M_i)_{i<\alpha}\) be an elementary chain.  If \(\kappa\) is
 infinite, each \(|M_i|\leq\kappa\), and \(|\alpha|\leq\kappa\), then the
-union has cardinality at most \(\kappa\).  If every stage has cardinality
-\(\kappa\), then the union has cardinality exactly \(\kappa\).
+limit has cardinality at most \(\kappa\).  If the chain is nonempty
+and every stage has cardinality \(\kappa\), then the limit has
+cardinality exactly \(\kappa\).
 \end{lemma}
 
 \begin{proof}
-The union is a surjective image of the disjoint union of the stages.
+The limit is a surjective image of the disjoint union of the stages,
+and the canonical embedding of any stage gives the lower bound
+in the equality case.
 \end{proof}
 
 \begin{theorem}[Elementary-chain construction principle]
@@ -184,6 +289,8 @@ Combine the elementary-chain theorem with the cardinality bound.
 
 \section{Types, Isolation, and Prime Constructions}
 
+\subsection{Types and algebraic closure}
+
 \begin{definition}[Types over parameters]
 \label{def:types-over-parameters}
 \lean{FirstOrder.Language.CompleteTypeOver}
@@ -195,6 +302,36 @@ For \(A\subseteq M\models T\), an \(n\)-type over \(A\) is a set of
 write \(S_n^M(A)\) for the space of complete \(n\)-types over \(A\).
 \end{definition}
 
+\begin{lemma}[Small elementary extensions realizing formula requests]
+\label{lem:small-elementary-extension-realizing-formulas}
+\uses{def:types-over-parameters,def:elementary-maps}
+Let \(M\) be a nonempty \(L\)-structure, \(V\) a set of variables,
+and \(\Gamma\) a set of formulas in those variables with parameters
+in \(M\).  If every finite subset of \(\Gamma\) can be simultaneously
+realized in \(M\), then \(\Gamma\) has a realization in some
+elementary extension \(N\succeq M\) of cardinality at most
+\[
+  |M|+|L|+|V|+\aleph_0.
+\]
+\end{lemma}
+
+\begin{proof}
+\uses{thm:compactness,thm:downward-lowenheim-skolem}
+Use the elementary diagram of \(M\) and add a constant for every
+variable in \(V\), imposing the formulas of \(\Gamma\) on those
+constants.  Finite satisfiability gives a model of this diagram,
+so \(M\) embeds elementarily into an extension realizing \(\Gamma\).
+Take a small elementary submodel of the extension containing the
+image of \(M\) and the range of the realizing assignment.  All
+formulas of \(\Gamma\) are preserved there; downward
+Loewenheim--Skolem gives the displayed bound.
+\emph{Formalization note.}  The existing finitely realizable
+partial-type and elementary-extension interfaces in
+\texttt{PartialTypes.lean} handle the compactness step.
+Keep this size-controlled interface separate from the distinct ways
+later arguments establish finite realizability.
+\end{proof}
+
 \begin{definition}[Algebraicity and algebraic closure]
 \label{def:algebraic-closure}
 \lean{FirstOrder.Language.IsAlgebraicOver, FirstOrder.Language.algebraicClosure}
@@ -205,6 +342,70 @@ definable with parameters from \(A\).  The algebraic closure
 \(\operatorname{acl}(A)\) is the set of all elements algebraic over
 \(A\).
 \end{definition}
+
+\begin{lemma}[Extending a partial elementary map over an algebraic point]
+\label{lem:algebraic-point-extension}
+\uses{def:algebraic-closure,def:partial-elementary-embedding}
+If \(f:A\to B\) is partial elementary between subsets of \(M,N\)
+and \(a\in\operatorname{acl}_M(A)\), then \(f\) extends to a
+partial elementary map on \(A\cup\{a\}\).
+\end{lemma}
+
+\begin{proof}
+\uses{lem:partial-elementary-counting,lem:partial-elementary-one-point-extension}
+Choose a formula \(\theta(x,\bar d)\) over \(A\) containing \(a\)
+and having only finitely many realizations.  The realization set
+of \(\theta(x,f\bar d)\) in \(N\) is also finite.  If none of its
+elements \(b\) satisfies the one-point extension criterion, for each
+such \(b\) choose a formula \(\psi_b(x,\bar e_b)\) over \(A\)
+that holds at \(a\) but fails at \(b\) after applying \(f\) to its
+parameters (negating the formula if needed).
+The conjunction of \(\theta\) and this finite collection of
+formulas holds at \(a\).  Its existential closure in \(x\) must
+still hold after applying \(f\), but it rules out every realization
+of the transported \(\theta\), a contradiction.  Apply the
+one-point criterion to a remaining candidate.  In particular,
+an element outside \(A\) is sent outside \(B\), and any formula
+over \(A\) satisfied by the new point is preserved.
+\end{proof}
+
+\begin{lemma}[Nonalgebraic types have arbitrarily many distinct conjugates]
+\label{lem:nonalgebraic-type-many-realizations}
+\lean{FirstOrder.Language.exists_distinct_realizations_of_not_mem_algebraicClosure}
+\leanok
+\uses{thm:compactness,def:types-over-parameters,def:algebraic-closure}
+If \(b\notin\operatorname{acl}(B)\), then for every
+\(n\in\mathbb N\) there is an elementary extension containing distinct
+\(b_0,\ldots,b_n\), each realizing \(\operatorname{tp}(b/B)\).
+\end{lemma}
+
+\begin{proof}
+\leanok
+Add constants \(b_0,\ldots,b_n\), require each to satisfy the complete
+type of \(b\) over \(B\), and require them pairwise distinct.  Every
+finite fragment mentions only finitely many formulas from that type;
+their conjunction defines an infinite set, since a finite such set would
+make \(b\) algebraic over \(B\).  Hence every finite fragment has enough
+distinct realizations, and compactness gives the required extension.
+\end{proof}
+
+\begin{lemma}[Cardinality bound for algebraic closure]
+\label{lem:algebraic-closure-cardinality}
+\uses{def:algebraic-closure}
+In a countable language, for every parameter set \(A\) in a structure,
+\[
+  |\operatorname{acl}(A)|\leq |A|+\aleph_0.
+\]
+\end{lemma}
+
+\begin{proof}
+There are at most \(|A|+\aleph_0\) formulas with a finite tuple of
+parameters from \(A\).  Every algebraic element belongs to one of the
+finite sets defined by such a formula, so algebraic closure is a union
+of at most \(|A|+\aleph_0\) finite sets.
+\end{proof}
+
+\subsection{Isolation and isolated witnesses}
 
 \begin{definition}[Realization, omission, and isolation]
 \label{def:isolated-and-omitted-types}
@@ -320,6 +521,25 @@ Otherwise repeatedly split a nonempty basic open set containing no
 isolated type.
 \end{proof}
 
+\begin{lemma}[Isolated witnesses in a fixed model]
+\label{lem:isolated-witness}
+\uses{def:omega-stability,def:isolated-and-omitted-types}
+Suppose \(T\) is \(\omega\)-stable, \(M\models T\), and
+\(A\subseteq M\).  If a formula \(\varphi(x)\) over \(A\) has a
+realization in \(M\), it has a realization in \(M\) whose type over
+\(A\) is isolated.
+\end{lemma}
+
+\begin{proof}
+\uses{thm:isolated-types-dense}
+The basic open set determined by \(\varphi\) is nonempty, so take an
+isolated type in it, with isolating formula \(\theta\).  Since the
+type is consistent with the complete theory of \(M\) with parameters
+from \(A\), \(\exists x\,\theta(x)\) holds in \(M\).  Any witness to
+this existential realizes the isolated type and therefore satisfies
+\(\varphi\).  No elementary extension of \(M\) is needed.
+\end{proof}
+
 \begin{lemma}[Type spaces and partial elementary maps]
 \label{lem:type-space-homeomorphism}
 \lean{FirstOrder.Language.PartialElementaryEmbedding.completeTypeOverHomeomorph}
@@ -338,7 +558,7 @@ satisfiability, and compactness produces the transported complete type.
 
 \begin{lemma}[Extending partial elementary maps by isolated types]
 \label{lem:extend-partial-elementary-by-isolated-type}
-\uses{def:isolated-and-omitted-types,def:partial-elementary-embedding,lem:type-space-homeomorphism}
+\uses{def:isolated-and-omitted-types,def:partial-elementary-embedding}
 Let \(f:A\to B\) be partial elementary between subsets of models
 \(M,N\models T\), and let \(a\in M\) realize an isolated type over
 \(A\).  Then \(f\) extends to a partial elementary map on
@@ -347,16 +567,24 @@ outside \(B\).
 \end{lemma}
 
 \begin{proof}
-Transport \(\operatorname{tp}(a/A)\) across \(f\).  If
-\(\theta(x,\bar c)\) isolates the original type, partial elementarity
-preserves the existential statement \(\exists x\,\theta(x,\bar c)\),
-so the transported isolating formula has a realization \(b\in N\).
-That realization has exactly the transported complete type, hence
-mapping \(a\) to \(b\) extends \(f\) elementarily on its enlarged
-domain.  If \(a\notin A\), the isolated type contains every inequality
-\(x\neq c\) for \(c\in A\); their transported consequences force
-\(b\notin B\).
+\uses{lem:partial-elementary-one-point-extension}
+Let \(\theta(x,\bar c)\) isolate the type of \(a\) over \(A\).
+Partial elementarity preserves \(\exists x\,\theta(x,\bar c)\),
+so take \(b\in N\) satisfying \(\theta(x,f\bar c)\).
+For every formula \(\psi(x,\bar d)\) over \(A\) true at \(a\),
+isolation gives
+\[
+ M\models\forall x\,(\theta(x,\bar c)\to\psi(x,\bar d)).
+\]
+Partial elementarity gives the same implication in \(N\) with
+parameters \(f\bar c,f\bar d\).  Therefore \(\psi(b,f\bar d)\)
+holds.  Applying this also to negated formulas gives the full
+one-point extension criterion.  That criterion handles the
+inequalities to the old domain as well.  Transport of the entire
+complete type is unnecessary.
 \end{proof}
+
+\subsection{Prime extensions by isolated constructions}
 
 \begin{definition}[Prime models over parameter sets]
 \label{def:prime-over}
@@ -380,20 +608,43 @@ is isolated for every \(i<\alpha\).  Moreover every finite tuple from
 \end{lemma}
 
 \begin{proof}
-\uses{thm:tarski-vaught-test,thm:isolated-types-dense,lem:isolated-transitivity}
-Build inside \(M\) by dovetailing the Tarski--Vaught witness
-requirements.  At each successor step, density of isolated types lets us
-choose a required witness whose type over the current parameter set is
-isolated; at limit stages take unions.  The resulting set satisfies
-Tarski--Vaught and hence is elementary.  Reading the chosen witnesses in
-construction order gives the required well-ordering, and isolation
-transitivity shows inductively that every finite tuple from the final
-model has isolated type over the original base \(A\).
+\uses{thm:tarski-vaught-test,lem:isolated-witness,lem:isolated-transitivity}
+Consider subsets \(S\) of \(M\) containing \(A\), equipped with a
+well-order of \(S\setminus A\) such that each entry has isolated
+type over \(A\) and all its predecessors.  Order these constructions
+by end-extension: an earlier order is the restriction to an initial
+segment of a later one.  The empty construction over \(A\) is
+allowed.  A chain has an upper bound given by the union of its
+subsets and the union of the compatible orders.  The latter is a
+well-order: a nonempty subset of the union meets some stage, whose
+least member in that subset precedes any members added later.  Each
+entry has the same predecessors as in the stage where it occurs.
+This is a set-sized order of constructions on subsets of \(M\),
+so Zorn's lemma gives a maximal one.
+
+If an existential formula with parameters from \(S\) has a witness
+in \(M\) but none in \(S\), the isolated-witness lemma supplies a
+witness whose type over \(S\) is isolated.  Append it as a last
+element, contradicting maximality.  In particular, a witness for
+\(\exists x\,(x=x)\) gives nonemptiness, and witnesses for constants
+and function values give a substructure.  Tarski--Vaught now gives \(M_0\preceq M\)
+with universe \(S\).
+
+For the last assertion use induction along the well-order.  Tuples
+from \(A\) are isolated over \(A\) by equalities.  At a successor
+step, a tuple involving the new element is isolated over the
+previous parameter set by its isolating formula together with
+equalities for the old coordinates (including repetitions of the
+new coordinate).  Isolation transitivity makes its type over \(A\)
+isolated.  At a limit step every finite tuple is already in a
+previous stage.  Thus the resulting model has the asserted
+finite-tuple isolation.  The well-order is used for this induction,
+not to schedule all Tarski--Vaught requirements.
 \end{proof}
 
 \begin{lemma}[Isolated constructions are prime]
 \label{lem:isolated-construction-prime}
-\uses{def:prime-over,lem:extend-partial-elementary-by-isolated-type}
+\uses{def:prime-over,def:isolated-and-omitted-types}
 Suppose \(M\models T\) contains \(A\) and
 \(M\setminus A=\{a_i:i<\alpha\}\) is well-ordered so that each
 \(\operatorname{tp}(a_i/A\cup\{a_j:j<i\})\) is isolated.  Then \(M\)
@@ -401,11 +652,17 @@ is prime over \(A\).
 \end{lemma}
 
 \begin{proof}
-Given a partial elementary map on \(A\), recursively extend it along the
-well-ordering.  At successor stages apply the isolated-type one-point
-extension lemma.  At limit stages take unions; every formula uses only
-finitely many parameters, so the union remains partial elementary.  The
-final map is defined on all of \(M\), hence is an elementary embedding.
+\uses{lem:extend-partial-elementary-by-isolated-type,lem:partial-elementary-chain-union}
+Given a partial elementary map from \(A\) into \(N\models T\),
+consider its partial elementary extensions with domains \(A\)
+together with an initial segment of the prescribed well-order.
+The union of a chain is still such a map, since a union of initial
+segments is an initial segment.  Choose a maximal extension by
+Zorn's lemma.  If its domain omits an entry, the first omitted
+entry has isolated type over exactly the present domain.  The
+isolated-type one-point extension lemma contradicts maximality.
+Thus the maximal map is defined on all of \(M\), yielding an
+elementary embedding into \(N\).
 \end{proof}
 
 \begin{theorem}[Prime extension over a set]
@@ -455,6 +712,43 @@ The homeomorphism of type spaces induced by the restriction of \(f\) to
 a partial elementary embedding \(A\to f(A)\) sends the type of
 \(\bar a\) over \(A\) to the type of \(f\bar a\) over \(f(A)\).  Its
 inverse, given by \(f^{-1}\), yields the reverse inclusion.
+\end{proof}
+
+\subsection{Homogeneous models}
+
+\begin{definition}[Homogeneous models]
+\label{def:homogeneous-model}
+\lean{FirstOrder.Language.IsHomogeneous, FirstOrder.Language.IsHomogeneousModel}
+\leanok
+\uses{def:partial-elementary-embedding}
+For infinite \(\kappa\), a model is \(\kappa\)-homogeneous if every
+partial elementary map with domain of size below \(\kappa\) can be
+extended over any one additional element.  A model is homogeneous if it
+is \(|M|\)-homogeneous.
+\end{definition}
+
+\begin{theorem}[Back-and-forth for countable homogeneous models]
+\label{thm:homogeneous-back-and-forth}
+\uses{def:homogeneous-model,def:types-over-parameters}
+If \(M\) and \(N\) are countable homogeneous models realizing the same
+complete finite-arity types over \(\emptyset\), then every finite
+partial elementary map between them extends to an isomorphism.
+\end{theorem}
+
+\begin{proof}
+\uses{thm:countable-back-and-forth-criterion}
+Take a finite partial elementary map \(f:A\to B\) and a point
+\(a\in M\setminus A\).  Enumerate \(A\) by a finite tuple
+\(\bar d\).  The realized-type hypothesis gives a tuple
+\((\bar d',a')\) in \(N\) with the same type over \(\emptyset\)
+as \((\bar d,a)\).  The coordinate map from \(\bar d'\) to
+\(f\bar d\) is a finite partial elementary map inside \(N\).
+By homogeneity of \(N\) it extends over \(a'\).  Composing with
+the coordinate map from \((\bar d,a)\) to \((\bar d',a')\)
+extends \(f\) over \(a\).  The symmetric argument extends
+\(f^{-1}\) over a point of \(N\).  The countable back-and-forth
+criterion applies to the family of all finite partial elementary
+maps.
 \end{proof}
 
 \section{Categoricity Implies Omega-Stability}
@@ -544,12 +838,18 @@ Then the quantifier-free order types over \(J\) of \(r\)-tuples from
 \end{lemma}
 
 \begin{proof}
-For one coordinate, its order relations to \(J\) are determined by the
-initial segment of \(J\) below it together with whether it equals an
-element of \(J\).  The inherited well-order on \(J\) has at most
-\(|J|+1\) initial segments.  For a fixed finite tuple, also record the
-finitely many order and equality relations among its coordinates; finite
-products preserve the bound \(|J|+\aleph_0\).
+For \(i\in I\), encode its comparisons with \(J\) by the least
+\(j\in J\) with \(i\leq j\), if one exists, together with a Boolean
+flag recording whether \(i=j\).  If there is no such \(j\), use one
+extra code.  This determines every comparison of \(i\) with an
+element of \(J\) and has at most \(2|J|+1\) possible values.
+For an \(r\)-tuple, record these \(r\) codes and its finite matrix
+of internal order and equality comparisons.  Equal codes give
+the same relative quantifier-free order type.  The set of realized
+codes has cardinality at most \(|J|+\aleph_0\), as does its image
+in the set of relative order types.  Thus the bound can be proved
+by a concrete finite-product encoding, without constructing a
+separate theory of relative order types.
 \end{proof}
 
 \begin{theorem}[Models realizing few types]
@@ -566,15 +866,25 @@ Let \(L\) be countable and \(T\) have infinite models.  For every
 Take a countable Skolem expansion, build order indiscernibles in the
 expanded language \(L^*\) indexed by the initial ordinal of size
 \(\kappa\), and take their Skolem hull.  The hull has size exactly
-\(\kappa\).  A parameter set \(A\) involves only \(|A|+\aleph_0\)
-indices in its Skolem terms; call their set \(I_A\).  For any fixed
-finite tuple of Skolem terms, \(L^*\)-order indiscernibility shows that
-the complete type of its value over \(A\) is determined by the relative
-order type over \(I_A\) of the finitely many indices occurring in the
-terms.  Because the index order is a well-order, the preceding lemma
-bounds the number of such relative order types by \(|A|+\aleph_0\).
-There are only countably many finite tuples of Skolem terms, so the same
-bound holds for the realized finite-arity types in the reduct.
+\(\kappa\).  For each parameter \(a\in A\), choose a Skolem term
+representing it and a finite tuple of generator indices supporting
+that term.  Let \(I_A\) be the union of these supports; its
+cardinality is at most \(|A|+\aleph_0\).
+
+Represent an \(n\)-tuple in the hull by an \(n\)-tuple of terms on
+a common finite tuple of generator indices.  Encode it by the term
+tuple (including its finite arity) and the relative order code of
+its support over \(I_A\).  If two such encodings agree, adjoining
+the supports of any finitely many parameters from \(A\) gives the
+same order and equality comparisons.  Substitute the chosen terms
+into an arbitrary \(L\)-formula with those parameters.  Order
+indiscernibility in \(L^*\) shows that the resulting formula has
+the same truth value for both tuples.  Thus every realized code
+determines at most one complete type over \(A\).  There are
+countably many choices of the term tuple and, for each such choice,
+at most \(|A|+\aleph_0\) relative order codes.  The resulting bound
+on the number of realized types is the desired one, for arbitrary
+\(A\).
 \end{proof}
 
 \begin{lemma}[Non-omega-stability produces a large model realizing many types]
@@ -586,11 +896,23 @@ complete types over some countable parameter set.
 \end{lemma}
 
 \begin{proof}
-\uses{thm:compactness,thm:downward-lowenheim-skolem,thm:loewenheim-skolem-constructions}
-Choose uncountably many types over a countable set, add constants
-requesting realizations of \(\aleph_1\) of them, use compactness, and
-then adjust the model to cardinality \(\kappa\) by Loewenheim--Skolem
-and elementary-chain constructions.
+\uses{lem:small-elementary-extension-realizing-formulas,thm:downward-lowenheim-skolem}
+Choose a countable parameter set witnessing non-\(\omega\)-stability
+and \(\aleph_1\) distinct complete types of some fixed finite arity
+over it.  By downward Loewenheim--Skolem we may take a countable
+ambient model containing the parameters: elementarity leaves its
+theory with those parameters unchanged.  Give every selected type
+a separate finite tuple of variables; request all formulas of the
+type in its own tuple.  In addition, take \(\kappa\) extra
+variables required to be pairwise distinct.  Every finite fragment
+of the resulting formula set is realized in the countable ambient
+model: the finite type requests are realized independently, and
+the model is infinite.  Apply the small elementary extension
+lemma with this variable set of size \(\kappa\).  The extension
+has size at most \(\kappa\) by the bound and at least \(\kappa\)
+by the pairwise distinct variables.  The chosen types still have
+distinct realizations, so no separate transfinite model-enlargement
+construction is needed.
 \end{proof}
 
 \begin{theorem}[Uncountable categoricity implies omega-stability]
@@ -722,7 +1044,7 @@ Any intermediate infinite cardinality would give a two-cardinal model
 and hence a Vaughtian pair.
 \end{proof}
 
-\subsection{Pair language and homogeneous copies}
+\subsection{Elementary-pair infrastructure}
 
 \begin{definition}[The pair language]
 \label{def:pair-language}
@@ -786,30 +1108,53 @@ derives the elementarity condition directly instead of passing through
 the Tarski--Vaught test.
 \end{proof}
 
-\begin{definition}[Homogeneous models]
-\label{def:homogeneous-model}
-\lean{FirstOrder.Language.IsHomogeneous, FirstOrder.Language.IsHomogeneousModel}
-\leanok
-\uses{def:partial-elementary-embedding}
-For infinite \(\kappa\), a model is \(\kappa\)-homogeneous if every
-partial elementary map with domain of size below \(\kappa\) can be
-extended over any one additional element.  A model is homogeneous if it
-is \(|M|\)-homogeneous.
-\end{definition}
+\begin{lemma}[Simultaneous realization requests in elementary pairs]
+\label{lem:realize-types-in-extension-pair}
+\uses{def:pair-language,def:types-over-parameters,lem:elementary-pair-axiomatization}
+Let \(M_0\preceq N_0\) be an elementary pair.  Suppose a family of
+requests indexed by \(J\) is given, each consisting of a set of
+formulas in a finite tuple of variables over the ambient model
+\(N_0\).  Each request is either for a tuple on the ambient side,
+finitely realizable in \(N_0\), or for a tuple on the \(U\)-side,
+with parameters in \(M_0\) and finitely realizable in \(M_0\).
+Then there is an elementary extension of the pair, of ambient
+cardinality at most
+\[
+  |N_0|+|L|+|J|+\aleph_0,
+\]
+in which all requests are realized on their specified sides.
 
-\begin{theorem}[Back-and-forth for countable homogeneous models]
-\label{thm:homogeneous-back-and-forth}
-\uses{def:homogeneous-model,def:types-over-parameters}
-If \(M\) and \(N\) are countable homogeneous models realizing the same
-complete finite-arity types over \(\emptyset\), then every finite
-partial elementary map between them extends to an isomorphism.
-\end{theorem}
+In particular, in a countable language a countable elementary pair
+with countably many requests has a countable such extension.
+Every finite-arity type over parameters from \(N_0\) can be
+realized on the ambient side; every finite-arity type over
+parameters from \(M_0\) can be realized on the \(U\)-side.
+The latter includes types realized in \(N_0\).
+\end{lemma}
 
 \begin{proof}
-Enumerate both models and alternate forth and back extension steps.
-Homogeneity moves a realization of the relevant joint type so that it
-extends the current partial elementary map.
+\uses{lem:small-elementary-extension-realizing-formulas}
+Work in the pair language.  Give each request a separate finite
+tuple of variables and take its formulas in the ambient language.
+For a \(U\)-side request also impose \(U\) of every coordinate.
+For tuples and parameters in \(U\) the elementary-pair axioms
+ensure that the original \(L\)-formulas agree with their evaluation
+in the \(U\)-part; no relativization of an entire type is necessary.
+
+A finite fragment mentions finitely many requests and finitely
+many formulas of each.  Choose their witnesses independently on
+the required sides of the original pair.  There are no constraints
+connecting different new tuples.  Apply the small elementary
+extension lemma to the resulting formula set: the number of
+variables is at most \(|J|+\aleph_0\).  The extension is again an
+elementary pair and realizes each request on the prescribed side.
+A type over either side is finitely realizable in that side by
+consistency with its complete theory with parameters; in
+particular any type over \(M_0\) realized in \(N_0\) is finitely
+realizable in \(M_0\) by elementarity.
 \end{proof}
+
+\subsection{Countable Vaughtian-pair constructions}
 
 \begin{lemma}[Countable Vaughtian pair]
 \label{lem:countable-vaughtian-pair}
@@ -828,26 +1173,6 @@ elementarity preserves properness, infinitude, and the assertion that no
 witness lies outside the \(U\)-part.
 \end{proof}
 
-\begin{lemma}[Realizing types in elementary extensions of pairs]
-\label{lem:realize-types-in-extension-pair}
-\uses{def:pair-language,def:types-over-parameters}
-Let \(M_0\preceq N_0\) be countable.  Any type over parameters from
-\(N_0\) is realized on the ambient side of some countable elementary
-extension of the pair.  Moreover, if a type over parameters from
-\(M_0\) is realized in \(N_0\), then some countable elementary extension
-of the pair realizes that type on its \(U\)-side.
-\end{lemma}
-
-\begin{proof}
-\uses{lem:pair-relativization,lem:elementary-pair-axiomatization,thm:compactness,thm:downward-lowenheim-skolem}
-For the ambient-side statement, add the type to the elementary diagram of
-the pair.  For the \(U\)-side statement, relativize the type to \(U\)
-before adjoining it; finite satisfiability follows from
-\(M_0\preceq N_0\).  Compactness gives the required elementary pair
-extension in either case, and downward Loewenheim--Skolem makes it
-countable.
-\end{proof}
-
 \begin{lemma}[Homogeneous countable Vaughtian pair]
 \label{lem:homogeneous-vaughtian-pair}
 \uses{def:vaughtian-pair,def:pair-language,def:homogeneous-model}
@@ -858,12 +1183,39 @@ Vaughtian witness persists.
 \end{lemma}
 
 \begin{proof}
-\uses{lem:realize-types-in-extension-pair,thm:loewenheim-skolem-constructions}
-Dovetail the requirements that types seen on the larger side appear on
-the smaller side with all one-point homogeneity requests.  Re-enumerate
-the countably many requirements after each elementary extension, so any
-new requirement that appears at a later stage is eventually handled.
-The resulting countable elementary-chain limit satisfies all requests.
+\uses{lem:realize-types-in-extension-pair,lem:partial-elementary-one-point-extension,thm:loewenheim-skolem-constructions}
+Starting from a countable pair, form an elementary chain of
+countable pairs indexed by \(\omega\).  At each stage construct
+the next by meeting all of the following requests simultaneously
+in an elementary pair extension.
+
+For every finite tuple on the ambient side, request the same
+parameter-free formulas on a tuple of the \(U\)-side.  This
+request is finitely realizable in the \(U\)-side by elementarity.
+
+For every finite partial elementary map \(f:C\to E\) inside
+either side and each element \(a\) of that side, request, on
+that same side, a point \(b\) satisfying each formula
+\(\psi(x,f\bar d)\) for which \(\psi(a,\bar d)\) holds, with
+\(\bar d\) drawn from \(C\).  Each finite conjunction of
+requested formulas is realizable, since the existential closure
+of the original conjunction holds and \(f\) is partial
+elementary.  These requests include the negations needed to
+apply the one-point criterion.  They do not require constructing
+a transported complete type.
+
+There are only countably many requests of the two forms, since
+they are indexed by finite tuples, finite maps, and single
+elements of the countable stages.  The simultaneous-realization
+lemma therefore supplies a countable next stage.
+In the elementary-chain limit, every finite tuple and every
+finite partial elementary map occurs at some stage (where it
+has the same formula properties by elementarity), and its request
+is met at the next stage.  This proves homogeneity and inclusion
+of the ambient realized finite-arity type spectrum in the
+\(U\)-side spectrum; the reverse inclusion follows by elementarity.  The fixed witnessing
+parameters, properness, and unchanged infinite realization set
+of a Vaughtian pair persist by pair elementarity.
 \end{proof}
 
 \begin{lemma}[Copying a Vaughtian successor over its parameters]
@@ -875,15 +1227,22 @@ from \(M\).  Let \(P\) be another countable homogeneous model realizing
 the same types, let \(\bar a_P\) be a tuple from \(P\), and suppose the
 map \(\bar a\mapsto\bar a_P\) is partial elementary from \(M\) to \(P\).
 Then there is an isomorphism \(h:M\cong P\) carrying \(\bar a\) to
-\(\bar a_P\).  Transporting \(M\preceq N\) along \(h\) gives a proper
-elementary extension of \(P\) adding no new realization of the
-transported Vaughtian witness.
+\(\bar a_P\).  There is a proper elementary embedding \(P\to N\) adding no new
+realizations of the transported Vaughtian witness (in particular
+the target is again countable, homogeneous, and realizes the same
+finite-arity types).
 \end{lemma}
 
 \begin{proof}
 Extend the specified finite partial elementary map by homogeneous
-back-and-forth, then transport the larger side of the pair across the
-resulting isomorphism.
+back-and-forth to obtain \(h\).  If \(j:M\hookrightarrow N\) is
+the original elementary inclusion, take the successor embedding
+\(j\circ h^{-1}:P\to N\).  It is proper because \(j\) is proper,
+and its restriction to the transported witness has precisely the
+unchanged realization set in \(N\).  In an embedding presentation
+of the elementary chain this composition suffices: no new
+underlying copy of \(N\) containing \(P\) by literal inclusion
+has to be constructed.
 \end{proof}
 
 \begin{theorem}[Vaughtian pairs produce an \((\aleph_1,\aleph_0)\)-model]
@@ -895,19 +1254,25 @@ has an \((\aleph_1,\aleph_0)\)-model.
 
 \begin{proof}
 \uses{lem:countable-vaughtian-pair,lem:homogeneous-vaughtian-pair,lem:vaughtian-pair-copy-over-parameters,thm:loewenheim-skolem-constructions}
-Start with a countable homogeneous Vaughtian pair and fix its witnessing
-parameters.  Build an elementary chain of length \(\omega_1\), using the
-copying lemma at each successor stage.  There the distinguished tuple is
-already contained in the current model, so use that same tuple on both
-sides of the finite partial elementary map; the copied successor
-therefore preserves the fixed witness.  At a countable limit stage the
-union is countable; every finite tuple and every finite partial
-elementary map is contained in some earlier stage, so homogeneity is
-inherited, and every finite tuple realizes one of the same
-\(\emptyset\)-types as the fixed pair.  Thus the limit again satisfies
-the hypotheses of the copying lemma.  Every successor is proper, so the
-final union has size \(\aleph_1\), while the witnessing definable set
-never grows and remains countably infinite.
+Start with a countable homogeneous Vaughtian pair and fix its
+witnessing parameters in the smaller model.  Build an elementary
+chain of length \(\omega_1\), in its elementary-embedding
+presentation.  At each successor stage use the copying lemma
+with the image of the original parameter tuple at that stage:
+the map from the original tuple is partial elementary because
+the chain maps are elementary.  The resulting successor is
+proper and its witness realization set is exactly the image of
+the preceding witness realization set.  In the elementary-chain
+limit of a countable initial segment, every finite tuple and
+every finite partial elementary map is represented in some
+earlier stage.  Thus homogeneity and the realized-type spectrum
+are inherited at these limits, and the size is still countable.
+The copying lemma therefore continues to apply.  Every successor
+embedding is proper, so the final limit has size \(\aleph_1\).
+The witnessing definable set in that limit is exactly the image
+of the original countably infinite witness, since no stage adds
+a realization and each realization in the limit is represented
+in a stage.
 \end{proof}
 
 \begin{theorem}[Vaught's two-cardinal theorem]
@@ -943,22 +1308,22 @@ set into two uncountable \(M\)-parameter-definable subsets.
 
 \begin{lemma}[The co-countable generic is realized outside the base]
 \label{lem:cocountable-generic-type}
-Let \(D\subseteq M\) be uncountable and definable such that every subset
-of \(D\) definable with parameters from \(M\) is countable or
+Let \(D\subseteq M\) be uncountable and definable such that every
+subset of \(D\) definable with parameters from \(M\) is countable or
 co-countable.  The partial type over \(M\) consisting of the formulas
 whose traces on \(D\) are co-countable is finitely satisfiable in
-\(M\), and it has a realization \(c\) in an elementary extension of
-\(M\) with \(c\notin M\).
+\(M\), and it has a realization \(c\notin M\) in an elementary
+extension of \(M\) of cardinality \(|M|\) (in a countable language).
 \end{lemma}
 
 \begin{proof}
-\uses{thm:compactness}
-A finite intersection of co-countable subsets of an uncountable set is
-nonempty, so compactness realizes the partial type in an elementary
-extension.  The type contains the formula defining \(D\), while for
-each \(m\in D(M)\) it contains \(x\neq m\), since
-\(D\setminus\{m\}\) is co-countable in \(D\).  Hence no element of
-\(M\) realizes the type.
+\uses{lem:small-elementary-extension-realizing-formulas}
+A finite intersection of co-countable subsets of an uncountable set
+is nonempty.  The small elementary extension lemma therefore
+realizes this unary formula set in an extension of size \(|M|\).
+It contains the formula defining \(D\), while for each \(m\in D\)
+it contains \(x\neq m\), since \(D\setminus\{m\}\) is co-countable
+in \(D\).  Hence no element of \(M\) realizes it.
 \end{proof}
 
 \begin{lemma}[Specializing isolated types along a co-countable generic]
@@ -1004,14 +1369,14 @@ in \(N\) is already realized in \(M\).
 \end{lemma}
 
 \begin{proof}
-\uses{lem:omega-stable-large-definable-almost-minimal,lem:cocountable-generic-type,lem:cocountable-generic-specialization,thm:prime-extension-over-set,thm:downward-lowenheim-skolem}
-Choose \(D\) by the almost-minimal definable-set lemma and realize its
-co-countable generic by \(c\notin M\).  Downward Loewenheim--Skolem gives
-an elementary extension of cardinality \(|M|\) containing
-\(M\cup\{c\}\).  Inside it take the prime extension over
-\(M\cup\{c\}\), chosen so that every finite tuple realizes an isolated
-type over that base.  This model still has size \(|M|\) and is proper
-over \(M\) because it contains \(c\).  For any countable finite-arity
+\uses{lem:omega-stable-large-definable-almost-minimal,lem:cocountable-generic-type,lem:cocountable-generic-specialization,lem:isolated-elementary-submodel-over-set,thm:downward-lowenheim-skolem}
+Choose \(D\) by the almost-minimal definable-set lemma and realize
+its co-countable generic by \(c\notin M\) in an elementary extension
+of cardinality \(|M|\).  Inside it take the elementary submodel given
+by the isolated-construction lemma over \(M\cup\{c\}\), so every
+finite tuple in it realizes an isolated type over that base.
+Its primeness is not needed for this application.  This model still
+has size \(|M|\) and is proper over \(M\) because it contains \(c\).  For any countable finite-arity
 partial type over \(M\) realized there, apply the specialization lemma
 to the realizing tuple to obtain a realization already in \(M\).
 \end{proof}
@@ -1054,8 +1419,13 @@ countable partial types.  At each successor stage the preceding lemma
 shows that the countable definable set from the initial model gains no
 new realizations at all.  At limit stages its realization set is the
 union of the unchanged realization sets, so it remains the original
-countable set.  Proper successor stages force the final union to have
-size \(\kappa\).
+countable set.  Use a chain indexed by the initial ordinal
+\(\kappa\).  Successor stages preserve the present cardinality,
+and at every limit stage
+the elementary-chain cardinality bound gives size at most
+\(\kappa\).  The final union has size at most \(\kappa\), while a
+distinct new point at each proper successor stage gives the
+opposite inequality.  This works also for singular \(\kappa\).
 \end{proof}
 
 \begin{theorem}[Uncountable categoricity rules out Vaughtian pairs]
@@ -1086,7 +1456,9 @@ If \(T\) is categorical in some uncountable cardinal, then it is
 Apply the two forward milestones in order.
 \end{proof}
 
-\section{Strong Minimality and Dimension}
+\section{Minimal Sets, Pregeometry, and Dimension}
+
+\subsection{Local minimality and generic points}
 
 \begin{definition}[Minimal and strongly minimal formulas]
 \label{def:minimality}
@@ -1097,17 +1469,120 @@ if every definable subset of \(D\) is finite or cofinite in \(D\), and
 strongly minimal if this remains true in every elementary extension.
 \end{definition}
 
-\begin{definition}[Algebraic closure on a strongly minimal set over a base]
+\begin{lemma}[One-point extension by generic points of minimal sets]
+\label{lem:minimal-generic-point-extension}
+\uses{def:minimality,def:algebraic-closure,def:partial-elementary-embedding}
+Let \(f:A\to B\) be partial elementary between subsets of \(M,N\).
+Let \(D_M,D_N\) be minimal sets defined by the same unary formula
+with parameters from \(A\) and their images under \(f\), respectively.
+If
+\[
+ a\in D_M\setminus\operatorname{acl}_M(A),\qquad
+ b\in D_N\setminus\operatorname{acl}_N(B),
+\]
+then adjoining \(a\mapsto b\) extends \(f\) to a partial elementary
+map.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:partial-elementary-counting,lem:partial-elementary-one-point-extension}
+For any unary formula \(\psi(x,\bar d)\) over \(A\), its trace on
+\(D_M\) is finite or cofinite.  Since \(a\) is nonalgebraic over
+\(A\), it lies in that trace exactly when the trace is infinite:
+a finite trace or a finite complement would otherwise witness
+algebraicity.  By finite counting under \(f\), the corresponding
+trace on \(D_N\) is infinite exactly when the trace on \(D_M\)
+is infinite.  The same nonalgebraicity argument for \(b\) shows
+that \(a,b\) satisfy matching formulas.  Apply the one-point
+extension criterion.  Only minimality in the two given structures
+is used.
+\end{proof}
+
+\subsection{Set-theoretic pregeometries}
+
+\begin{definition}[Pregeometry]
+\label{def:pregeometry}
+A pregeometry on a set \(D\) is a closure operator
+\(\operatorname{cl}:\mathcal P(D)\to\mathcal P(D)\) which is
+extensive, monotone, and idempotent, has finite character
+(\(b\in\operatorname{cl}(X)\) implies
+\(b\in\operatorname{cl}(F)\) for some finite \(F\subseteq X\)),
+and satisfies exchange: if
+\(b\in\operatorname{cl}(X\cup\{c\})\setminus\operatorname{cl}(X)\)
+for \(X\subseteq D\) and \(b,c\in D\), then
+\(c\in\operatorname{cl}(X\cup\{b\})\).
+\end{definition}
+
+\begin{definition}[Independent sets and bases of a pregeometry]
+\label{def:pregeometry-basis}
+\uses{def:pregeometry}
+A subset \(I\subseteq D\) is independent if
+\(x\notin\operatorname{cl}(I\setminus\{x\})\) for every \(x\in I\).
+A basis of \(Y\subseteq D\) is an independent subset \(I\subseteq Y\)
+such that \(Y\subseteq\operatorname{cl}(I)\).
+\end{definition}
+
+\begin{theorem}[Existence and cardinality of bases]
+\label{thm:pregeometry-bases}
+\uses{def:pregeometry-basis}
+In any pregeometry, every independent subset of \(Y\subseteq D\)
+extends to a basis of \(Y\), and any two bases of \(Y\) have the
+same cardinality.
+\end{theorem}
+
+\begin{proof}
+The union of a chain of independent subsets of \(Y\) is independent,
+by finite character.  Zorn's lemma extends the given independent
+set to a maximal one \(I\).  If \(y\in Y\setminus
+\operatorname{cl}(I)\), then \(I\cup\{y\}\) is independent:
+otherwise \(x\in I\) would belong to
+\(\operatorname{cl}((I\setminus\{x\})\cup\{y\})\) but not
+to \(\operatorname{cl}(I\setminus\{x\})\); exchange would put
+\(y\) in \(\operatorname{cl}(I)\).  This contradicts maximality,
+so \(I\) is a basis.
+
+For the cardinality assertion, first note the finite exchange
+bound: an independent subset of \(\operatorname{cl}(F)\), for
+finite \(F\), has at most \(|F|\) elements.  Indeed, for distinct
+independent elements \(x_1,\ldots,x_r\) in \(\operatorname{cl}(F)\),
+successively replace members of the finite generating set by
+\(x_i\), without changing its closure.  At each step choose a
+minimal subset of the remaining generators whose union with
+the earlier \(x_j\)'s spans \(x_i\).  That subset is nonempty,
+since the \(x_i\)'s are independent.  Exchange allows one of its
+members to be replaced by \(x_i\); if \(x_i\) is already a
+remaining generator, simply count it as a chosen element instead.
+There can be at most \(|F|\) such steps.
+
+Let \(I,J\) be bases of \(Y\).  If \(J\) is finite, the finite
+exchange bound gives \(|I|\leq |J|\).  If \(J\) is infinite, finite
+character gives \(I\subseteq\bigcup_{F\subseteq J,\ F\text{ finite}}
+\operatorname{cl}(F)\).  Each intersection
+\(I\cap\operatorname{cl}(F)\) is finite by the finite exchange
+bound, so \(|I|\leq |J|\) by the cardinality of the finite
+subsets of an infinite set.  Interchanging \(I,J\) proves
+equality.
+\emph{Formalization note.}  This is an abstract set-theoretic
+closure result, independent of model theory.  Reuse existing
+finitary matroid or closure-operator infrastructure where
+applicable, rather than redoing basis theory for algebraic closure.
+\end{proof}
+
+\subsection{Relative algebraic closure as a pregeometry}
+
+\begin{definition}[Relative algebraic closure]
 \label{def:strongly-minimal-pregeometry}
 \lean{FirstOrder.Language.relAlgebraicClosure, FirstOrder.Language.mem_relAlgebraicClosure_iff}
 \leanok
-\uses{def:minimality,def:algebraic-closure}
-For a strongly minimal set \(D\) definable over \(A\), define
+\uses{def:algebraic-closure}
+For subsets \(A,D\) of a structure \(M\), define
 \[
-  \operatorname{cl}_A(X)=D\cap\operatorname{acl}(A\cup X).
+  \operatorname{cl}_A(X)=D\cap\operatorname{acl}_M(A\cup X).
 \]
 Thus \(b\in\operatorname{cl}_A(X)\) exactly when \(b\in D\) is
 algebraic over \(A\cup X\).
+No definability or minimality assumption is required for the
+definition.
 \end{definition}
 
 \begin{lemma}[Closure laws for relative algebraic closure]
@@ -1115,8 +1590,9 @@ algebraic over \(A\cup X\).
 \lean{FirstOrder.Language.relAlgebraicClosure_subset, FirstOrder.Language.subset_relAlgebraicClosure, FirstOrder.Language.relAlgebraicClosure_mono, FirstOrder.Language.relAlgebraicClosure_idem, FirstOrder.Language.mem_relAlgebraicClosure_iff_exists_finset}
 \leanok
 \uses{def:strongly-minimal-pregeometry,def:algebraic-closure}
-The operator \(\operatorname{cl}_A\) is reflexive, monotone, idempotent,
-and has finite character.
+As an operator on subsets \(X\subseteq D\),
+\(\operatorname{cl}_A\) is extensive, monotone, idempotent,
+and has finite character.  No minimality assumption is needed.
 \end{lemma}
 
 \begin{proof}
@@ -1125,149 +1601,160 @@ These are the corresponding standard properties of algebraic closure,
 restricted to \(D\) after adjoining the fixed base \(A\).
 \end{proof}
 
-\begin{lemma}[Nonalgebraic types have arbitrarily many distinct conjugates]
-\label{lem:nonalgebraic-type-many-realizations}
-\lean{FirstOrder.Language.exists_distinct_realizations_of_not_mem_algebraicClosure}
-\leanok
-\uses{thm:compactness,def:types-over-parameters,def:algebraic-closure}
-If \(b\notin\operatorname{acl}(B)\), then for every
-\(n\in\mathbb N\) there is an elementary extension containing distinct
-\(b_0,\ldots,b_n\), each realizing \(\operatorname{tp}(b/B)\).
-\end{lemma}
-
-\begin{proof}
-\leanok
-Add constants \(b_0,\ldots,b_n\), require each to satisfy the complete
-type of \(b\) over \(B\), and require them pairwise distinct.  Every
-finite fragment mentions only finitely many formulas from that type;
-their conjunction defines an infinite set, since a finite such set would
-make \(b\) algebraic over \(B\).  Hence every finite fragment has enough
-distinct realizations, and compactness gives the required extension.
-\end{proof}
-
-\begin{lemma}[Exchange on a strongly minimal set]
+\begin{lemma}[Exchange on a minimal set]
 \label{lem:strongly-minimal-exchange}
-\uses{def:minimality,def:strongly-minimal-pregeometry,lem:strongly-minimal-closure-laws,lem:nonalgebraic-type-many-realizations,def:counting-formulas}
+\uses{def:minimality,def:strongly-minimal-pregeometry,def:algebraic-closure,def:counting-formulas}
+Let \(D\) be a minimal set in \(M\), definable over \(A\),
+let \(X\subseteq D\), and let \(c\in D\).
 If \(b\in\operatorname{cl}_A(X\cup\{c\})\setminus\operatorname{cl}_A(X)\),
 then \(c\in\operatorname{cl}_A(X\cup\{b\})\).
 \end{lemma}
 
 \begin{proof}
-Reduce by finite character to finite \(X\), and put
-\(B=A\cup X\).  Choose a relation \(R(x,y)\), with parameters from
-\(B\), such that \(R(b,c)\) and the fiber \(R(-,c)\) has at most
-\(n\) points for some \(n\).  Let
+Put \(B=A\cup X\).  By the definition of relative algebraic closure,
+\(b\in D\) and \(b\in\operatorname{acl}(B\cup\{c\})\setminus
+\operatorname{acl}(B)\).
+Choose a \(B\)-definable relation \(R(x,y)\) such that \(R(b,c)\)
+and \(R(-,c)\) has at most \(n\) points for some \(n\in\mathbb N\).
+Let
 \[
-  \chi(y):=(\exists^{\leq n}x)\,R(x,y).
+  \chi(y):=(\exists^{\leq n}x)\,R(x,y),\qquad
+  S_x:=\{y\in D:\chi(y)\land R(x,y)\}.
 \]
-Suppose toward a contradiction that \(c\notin\operatorname{acl}(Bb)\).
-Then also \(c\notin\operatorname{acl}(B)\).  Since \(\chi(c)\), the set
-\(\chi(D)\) is not finite over \(B\), and strong minimality makes it
-cofinite in \(D\).  Likewise the fiber
-\(\{y\in D:R(b,y)\}\) contains the nonalgebraic point \(c\), so it is
-cofinite.
+Suppose toward a contradiction that
+\(c\notin\operatorname{acl}(B\cup\{b\})\).
+The set \(S_b\) is definable over \(B\cup\{b\}\) and contains \(c\),
+so it is infinite.  By minimality of \(D\), its complement
+\(D\setminus S_b\) is finite.  Choose \(m\in\mathbb N\) bounding
+the size of this complement, and define
+\[
+  \theta(x):=(\exists^{\leq m}y)\,
+    \bigl(D(y)\land\neg(\chi(y)\land R(x,y))\bigr),
+\]
+where \(D(y)\) denotes an \(A\)-definition of \(D\).
+Then \(\theta\) is a formula over \(B\) and \(\theta(b)\) holds.
 
-Because \(b\notin\operatorname{acl}(B)\), choose distinct
-\(b_0,\ldots,b_n\) in an elementary extension, all realizing
-\(\operatorname{tp}(b/B)\).  The original fiber \(R(b,-)\cap D\) is
-infinite, so all counting formulas asserting arbitrarily many points in
-that fiber belong to \(\operatorname{tp}(b/B)\).  Hence each
-\(R(b_i,-)\cap D\) is infinite and therefore cofinite by strong
-minimality.  The finite intersection
-\[
-  \chi(D)\cap\bigcap_{i\leq n}R(b_i,D)
-\]
-is nonempty.  Any \(y\) in it satisfies \(\chi(y)\), so at most \(n\)
-points satisfy \(R(-,y)\), but the distinct
-\(b_0,\ldots,b_n\) all do, a contradiction.  Thus
-\(c\in\operatorname{acl}(Bb)\), which is the exchange conclusion.
+If \(b_0,\ldots,b_n\) are distinct realizations of \(\theta\),
+then each \(S_{b_i}\) is cofinite in \(D\).  Since \(D\) is infinite,
+their intersection is nonempty.  Any point \(y\) in the intersection
+satisfies \(\chi(y)\) and all the formulas \(R(b_i,y)\), contradicting
+the bound of \(n\) points imposed by \(\chi(y)\).
+Thus \(\theta\) has at most \(n\) realizations, so
+\(b\in\operatorname{acl}(B)\), a contradiction.
+Consequently \(c\in\operatorname{acl}(B\cup\{b\})\), and since
+\(c\in D\), this gives the required exchange conclusion.
+
+The argument takes place entirely in the original model.  It does
+not require \(X\) to be finite or \(X\subseteq D\); the latter is
+included to state exchange on \(D\).  The strongly minimal version
+follows in every elementary extension.
 \end{proof}
 
-\begin{proposition}[Relative algebraic closure is a pregeometry]
+\begin{proposition}[Relative algebraic closure is a pregeometry on a minimal set]
 \label{prop:strongly-minimal-pregeometry}
-\uses{def:strongly-minimal-pregeometry}
-For a strongly minimal set \(D\) definable over \(A\),
-\(\operatorname{cl}_A\) is a pregeometry on \(D\).
+\uses{def:pregeometry,def:minimality,def:strongly-minimal-pregeometry}
+For a minimal set \(D\) definable over \(A\) in \(M\),
+\(\operatorname{cl}_A\) is a pregeometry on \(D\).  In particular,
+for a strongly minimal formula this holds in every elementary
+extension.
 \end{proposition}
 
 \begin{proof}
 \uses{lem:strongly-minimal-closure-laws,lem:strongly-minimal-exchange}
-Combine the closure laws with exchange.
+Combine the closure laws on subsets of \(D\) with the exchange
+lemma in the given model.
 \end{proof}
 
-\begin{definition}[Independence, bases, and dimension]
+\begin{definition}[Relative independence, bases, and dimension]
 \label{def:strongly-minimal-independence}
-\uses{def:strongly-minimal-pregeometry,prop:strongly-minimal-pregeometry}
-Independence, bases, and dimension are those of the pregeometry
-\(\operatorname{cl}_A\).  Write \(\dim_A^M(Y)\) for the cardinality of
-a basis of \(Y\subseteq D\) over \(A\).
+\uses{def:pregeometry-basis,thm:pregeometry-bases,prop:strongly-minimal-pregeometry}
+For a minimal set \(D\) definable over \(A\), independence and
+bases over \(A\) are those of the pregeometry
+\(\operatorname{cl}_A\) on \(D\).  Write \(\dim_A^M(Y)\) for
+the cardinality of any basis of \(Y\subseteq D\) over \(A\).
+The set-theoretic basis theorem ensures this is well-defined.
+A tuple is independent if its entries are pairwise distinct
+and their set is independent over \(A\).
 \end{definition}
 
-\begin{lemma}[Independent tuples in a strongly minimal set have the same type]
+\begin{lemma}[Independent tuples in minimal sets have matching types]
 \label{lem:independent-tuples-same-type}
-\uses{def:minimality,def:strongly-minimal-independence}
-Let \(\varphi(v)\) be strongly minimal over \(A\subseteq M_0\), with
-\(M_0\preceq M,N\).  Any two finite tuples from \(\varphi(M)\) and
-\(\varphi(N)\) that are independent over \(A\) have the same type over
-\(A\).
+\uses{def:minimality,def:strongly-minimal-independence,def:partial-elementary-embedding}
+Let \(f_0:A\to B\) be partial elementary between subsets of \(M,N\).
+Let \(D_M,D_N\) be minimal sets given by the same unary formula
+over \(A\) and its corresponding formula over \(B\).  If
+\(\bar a,\bar b\) are finite tuples of the same length, independent
+over \(A,B\) in \(D_M,D_N\) respectively, then pairing their
+coordinates extends \(f_0\) to a partial elementary map.
+In particular, independent tuples of the same length in
+corresponding strongly minimal sets over a common base have the
+same type over that base.
 \end{lemma}
 
 \begin{proof}
-Induct on tuple length.  At each step a formula true of a new independent
-point defines a cofinite subset of the strongly minimal set over the
-previous independent tuple.
+\uses{lem:minimal-generic-point-extension}
+Induct on tuple length, starting with \(f_0\).  At each step
+independence and monotonicity of algebraic closure imply that
+each next point is nonalgebraic over the base and its predecessors.
+Apply the generic-point extension lemma to the current partial
+elementary map.  Distinctness of the entries and nonalgebraicity
+over the base ensure that these are one-point extensions.
 \end{proof}
 
 \begin{theorem}[Dimension classification for strongly minimal theories]
 \label{thm:strongly-minimal-dimension-classification}
 \uses{def:minimality,def:strongly-minimal-independence,def:partial-elementary-embedding}
-Let \(\varphi(v)\) be a strongly minimal formula over
-\(A\subseteq M_0\), where \(M_0\preceq M,N\).  If
+Let \(f_0:A\to B\) be partial elementary between subsets of \(M,N\),
+and let \(D_M,D_N\) be minimal sets given by the same unary
+formula over \(A\) and its corresponding formula over \(B\).
+There is a bijection \(f:D_M\to D_N\) whose union with \(f_0\)
+is partial elementary if and only if
 \[
-  \dim_A^M(\varphi(M))=\dim_A^N(\varphi(N)),
+  \dim_A^M(D_M)=\dim_B^N(D_N).
 \]
-then there is a bijection \(f:\varphi(M)\to\varphi(N)\) such that
-\(\operatorname{id}_A\cup f\) is partial elementary.  In particular,
-two models of a strongly minimal theory are isomorphic exactly when
-they have the same dimension.
+In particular this applies to strongly minimal formulas over an
+identified elementary base, and two models of a complete strongly
+minimal theory are isomorphic exactly when they have the same
+dimension over the empty set.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:independent-tuples-same-type,prop:algebraic-implies-isolated,lem:extend-partial-elementary-by-isolated-type}
-Choose bases \(B\) and \(C\) and a bijection between them.  Every finite
-tuple from \(B\) and its image in \(C\) have the same type over \(A\) by
-the preceding lemma, so this bijection together with
-\(\operatorname{id}_A\) is partial elementary.  Extend that map maximally
-inside the two strongly minimal sets.  Every remaining point is
-algebraic over the base together with a finite part of a basis, hence
-algebraic over the current domain, so its type over that domain is
-isolated.  The isolated-type extension lemma then adds it with a fresh
-image point, contradicting maximality unless the map is total.  Apply
-the same argument to the inverse map to obtain surjectivity.  For a
-strongly minimal theory take \(A=\emptyset\) and
-\(\varphi(v)\equiv(v=v)\).
-\end{proof}
+\uses{lem:independent-tuples-same-type,lem:algebraic-point-extension,lem:partial-elementary-chain-union,lem:partial-elementary-counting}
+Suppose the dimensions agree.  Choose bases \(I,J\) and a
+bijection between them.  By the independent-tuple lemma, every
+finite tuple of distinct basis elements and its image extend
+\(f_0\) elementarily.  This suffices for all formulas with basis
+parameters, so the full basis map together with \(f_0\) is
+partial elementary.
 
-\begin{lemma}[Cardinality bound for algebraic closure]
-\label{lem:algebraic-closure-cardinality}
-\uses{def:algebraic-closure}
-In a countable language, for every parameter set \(A\) in a structure,
-\[
-  |\operatorname{acl}(A)|\leq |A|+\aleph_0.
-\]
-\end{lemma}
+By Zorn's lemma and the chain-union lemma, take a maximal partial
+elementary extension with domain contained in \(A\cup D_M\)
+and image contained in \(B\cup D_N\).  If \(a\in D_M\) is
+still outside the domain, it is algebraic over \(A\cup I\)
+and hence over the current domain.  The algebraic-point extension
+lemma adds it; its image satisfies the defining formula of
+\(D_N\) and lies outside the old image.  This contradicts
+maximality.  Applying the same argument to the inverse map proves
+that the image contains \(D_N\).  Restriction to \(D_M\) gives
+the desired bijection.
 
-\begin{proof}
-There are at most \(|A|+\aleph_0\) formulas with a finite tuple of
-parameters from \(A\).  Every algebraic element belongs to one of the
-finite sets defined by such a formula, so algebraic closure is a union
-of at most \(|A|+\aleph_0\) finite sets.
+Conversely, a partial elementary map on \(A\cup D_M\) which
+extends \(f_0\) and maps \(D_M\) bijectively to \(D_N\) transports
+relative algebraic closure in both directions: a finite
+definable set witnessing algebraicity is transported using
+partial elementarity and finite counting.  It therefore
+transports independent sets and bases and preserves dimension.
+
+For models of a complete strongly minimal theory, the empty map
+is partial elementary by completeness, and take both minimal
+sets to be the whole universe.  The resulting partial elementary
+bijection of the universes is an isomorphism.
 \end{proof}
 
 \begin{lemma}[Uncountable subsets of a strongly minimal set have full relative dimension]
 \label{lem:strongly-minimal-uncountable-subset-full-dimension}
 \uses{def:strongly-minimal-independence,lem:algebraic-closure-cardinality}
-Let \(D\) be strongly minimal over a countable parameter set \(A\) in a
+Let \(D\) be minimal and definable over a countable parameter set \(A\) in a
 countable language.  Every uncountable \(Y\subseteq D\) satisfies
 \(\dim_A(Y)=|Y|\).
 \end{lemma}
@@ -1279,6 +1766,8 @@ cardinality bound gives
 \(|Y|\leq|A\cup B|+\aleph_0=|B|+\aleph_0\).  Since \(Y\) is uncountable
 and \(B\subseteq Y\), this forces \(|B|=|Y|\).
 \end{proof}
+
+\subsection{Minimality and strong minimality under stability hypotheses}
 
 \begin{theorem}[Omega-stable theories have minimal formulas]
 \label{thm:omega-stable-has-minimal-formula}
@@ -1365,19 +1854,32 @@ Vaughtian pairs, then \(T\) is \(\kappa\)-categorical.
 
 \begin{proof}
 \uses{thm:prime-extension-over-set,thm:downward-lowenheim-skolem,thm:omega-stable-has-minimal-formula,thm:minimal-formula-strongly-minimal,cor:no-small-infinite-definable-sets-without-vaughtian-pairs,lem:strongly-minimal-uncountable-subset-full-dimension,thm:strongly-minimal-dimension-classification,lem:prime-over-infinite-definable-set}
-Let \(M,N\models T\) have size \(\kappa\).  Choose a countable prime
-model \(M_0\) and identify elementary copies of it in \(M\) and \(N\).
-Choose a minimal formula over parameters from \(M_0\); it is strongly
-minimal.  Its realization sets in \(M\) and \(N\) both have size
-\(\kappa\), hence both have relative dimension \(\kappa\) over the
-whole base \(M_0\).  Apply the relative dimension-classification theorem
-with base \(M_0\) to obtain a bijection between those realization sets
-whose union with \(\operatorname{id}_{M_0}\) is partial elementary.
-Since each ambient model is prime over \(M_0\) together with the infinite
-definable set, this partial elementary map extends to an elementary
-embedding \(M\to N\); its image contains the whole corresponding
-definable set, so it cannot be a proper elementary submodel of \(N\).
-Thus the embedding is surjective.
+Let \(M,N\models T\) have size \(\kappa\).  Take a countable
+elementary submodel of \(M\), then a prime elementary submodel
+\(M_0\) over the empty set inside that countable model.
+Completeness makes the empty map into \(N\) partial elementary,
+so primeness gives an elementary embedding \(e_0:M_0\to N\).
+Write \(A\) for the universe of \(M_0\) as a subset of \(M\) and
+\(B=e_0(A)\) for its image in \(N\).
+
+Choose a minimal formula over parameters from \(M_0\); it is
+strongly minimal since \(T\) has no Vaughtian pairs.  Interpret
+it in \(M\) and, with parameters mapped by \(e_0\), in \(N\).
+Its realization sets \(D_M,D_N\) are minimal in these models
+and both have size \(\kappa\), hence have relative dimension
+\(\kappa\) over \(A,B\), respectively.  Apply the relative
+dimension-classification theorem to the partial elementary map
+on \(A\) induced by \(e_0\).  It yields a partial elementary map
+on \(A\cup D_M\) whose image contains \(B\cup D_N\) and whose
+restriction to \(D_M\) is a bijection onto \(D_N\).  There is no
+need to identify the two copies of the base by literal equality.
+
+By the prime-over-infinite-definable-set lemma, \(M\) is prime
+over \(A\cup D_M\).  The partial elementary map therefore
+extends to an elementary embedding \(M\to N\).  Its image
+contains \(B\cup D_N\), so it cannot be a proper elementary
+submodel of \(N\), again by that lemma.  Thus the embedding is
+surjective.
 \end{proof}
 
 \begin{theorem}[Baldwin--Lachlan characterization]
