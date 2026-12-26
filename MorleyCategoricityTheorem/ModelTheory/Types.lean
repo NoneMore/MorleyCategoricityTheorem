@@ -3,6 +3,7 @@ module
 public import Mathlib.ModelTheory.Topology.Types
 public import MorleyCategoricityTheorem.ModelTheory.Semantics
 public import MorleyCategoricityTheorem.ModelTheory.Satisfiability
+public import MorleyCategoricityTheorem.ModelTheory.ParameterFormula
 
 /-!
 # Complete types
@@ -276,6 +277,17 @@ theorem exists_realize_sum_of_typeOf_eq {M : Type w'} {N : Type x}
 end CompleteType
 
 end Theory
+
+/-- Membership of the constants-language view of an explicit-parameter formula in the complete
+type of a tuple of parameters.  This identifies formula membership in a complete type with
+explicit-parameter realization in the structure. -/
+theorem Theory.CompleteType.equivSentence_constantsView_mem_typeOf {L : Language.{u, v}}
+    {M : Type w} [L.Structure M] [Nonempty M] {ι : Type*} {α : Type*}
+    [L[[ι]].Structure M] [(L.lhomWithConstants ι).IsExpansionOn M]
+    (φ : L.Formula (ι ⊕ α)) (v : α → M) :
+    Formula.equivSentence φ.constantsView ∈ (L[[ι]].completeTheory M).typeOf v ↔
+      φ.Realize (Sum.elim (fun i : ι => (L.con i : M)) v) := by
+  rw [Theory.CompleteType.formula_mem_typeOf, Formula.realize_constantsView]
 
 variable (L : Language.{u, v}) {M : Type w} [L.Structure M]
 variable (A : Set M) (α : Type w')

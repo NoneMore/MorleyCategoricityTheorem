@@ -17,6 +17,7 @@ public import MorleyCategoricityTheorem.ModelTheory.Minimality
 public import MorleyCategoricityTheorem.ModelTheory.NonalgebraicTypes
 public import MorleyCategoricityTheorem.ModelTheory.OmegaStable
 public import MorleyCategoricityTheorem.ModelTheory.PairLanguage
+public import MorleyCategoricityTheorem.ModelTheory.ParameterFormula
 public import MorleyCategoricityTheorem.ModelTheory.PartialEmbedding
 public import MorleyCategoricityTheorem.ModelTheory.PartialTypeRealizations
 public import MorleyCategoricityTheorem.ModelTheory.PartialTypes

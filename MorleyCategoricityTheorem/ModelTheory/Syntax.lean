@@ -33,6 +33,8 @@ embeddings of terms, formulas, and sentences (`LEmbedding.mapTerm`, `LEmbedding.
   bounds.
 - `FirstOrder.Language.Formula.existsExactlyLeft`: a convenience wrapper for formulas whose
   variables are ordered as `β ⊕ α`, implemented by relabeling with `Sum.swap`.
+- `FirstOrder.Language.Formula.constantsView`: the constants-language view of an explicit-parameter
+  formula, built from `BoundedFormula.constantsVarsEquiv`.
 
 ## Construction outline
 
@@ -154,6 +156,15 @@ noncomputable def existsLeft (φ : L.Formula (α ⊕ β)) : L.Formula β :=
   (φ.relabel Sum.swap).existsRight
 
 variable {γ : Type*}
+
+/-- The constants-language view of an explicit-parameter formula.
+
+Explicit parameter formulas `L.Formula (β ⊕ α)` are the canonical representation.  Expanding the
+parameter type `β` into constants produces a formula of `L[[β]]` with the same free variables `α`;
+this is the presentation used when the actual parameter values are irrelevant, for example in
+compactness and type-space arguments. -/
+def constantsView (φ : L.Formula (β ⊕ α)) : L[[β]].Formula α :=
+  BoundedFormula.constantsVarsEquiv.symm φ
 
 /-- Treats the variables of `β` as parameters via the assignment `b : β → γ`, producing a formula
 over the constant expansion `L[[γ]]` with free variables `α`.  The type `γ` need not carry an
